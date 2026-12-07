@@ -1,0 +1,1121 @@
+{
+  "categories": [
+    {
+      "id": 201,
+      "titleAr": "أدعية المغفرة والرحمة",
+      "titleEn": "Forgiveness & mercy",
+      "group": "DUA",
+      "tradition": "QURAN",
+      "featured": false,
+      "items": [
+        {
+          "id": 9001,
+          "arabic": "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on us, we will surely be among the losers.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 7:23",
+          "sourceAr": "القرآن ٧:٢٣"
+        },
+        {
+          "id": 9002,
+          "arabic": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ",
+          "transliteration": "",
+          "translation": "My Lord, forgive and have mercy, for You are the best of those who show mercy.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 23:118",
+          "sourceAr": "القرآن ٢٣:١١٨"
+        },
+        {
+          "id": 9003,
+          "arabic": "رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي",
+          "transliteration": "",
+          "translation": "My Lord, I have wronged myself, so forgive me.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 28:16",
+          "sourceAr": "القرآن ٢٨:١٦"
+        },
+        {
+          "id": 9004,
+          "arabic": "رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ، وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا، أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, do not hold us accountable if we forget or fall into error. Our Lord, do not lay on us a burden like that which You laid on those before us. Our Lord, do not burden us with more than we have strength to bear. Pardon us, forgive us, and have mercy on us. You are our Protector, so give us victory over the disbelieving people.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 2:286",
+          "sourceAr": "القرآن ٢:٢٨٦"
+        },
+        {
+          "id": 9005,
+          "arabic": "رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, forgive us our sins and our excesses in our affairs, make our feet firm, and give us victory over the disbelieving people.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 3:147",
+          "sourceAr": "القرآن ٣:١٤٧"
+        },
+        {
+          "id": 9006,
+          "arabic": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ",
+          "transliteration": "",
+          "translation": "Our Lord, accept this from us. Indeed, You are the All-Hearing, the All-Knowing.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 2:127",
+          "sourceAr": "القرآن ٢:١٢٧"
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "titleAr": "أدعية الهداية والثبات",
+      "titleEn": "Guidance & steadfastness",
+      "group": "DUA",
+      "tradition": "QURAN",
+      "featured": false,
+      "items": [
+        {
+          "id": 9007,
+          "arabic": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+          "transliteration": "",
+          "translation": "Guide us to the straight path.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 1:6",
+          "sourceAr": "القرآن ١:٦"
+        },
+        {
+          "id": 9008,
+          "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ",
+          "transliteration": "",
+          "translation": "Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Yourself. Indeed, You are the Bestower.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 3:8",
+          "sourceAr": "القرآن ٣:٨"
+        },
+        {
+          "id": 9009,
+          "arabic": "رَبِّ زِدْنِي عِلْمًا",
+          "transliteration": "",
+          "translation": "My Lord, increase me in knowledge.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 20:114",
+          "sourceAr": "القرآن ٢٠:١١٤"
+        },
+        {
+          "id": 9010,
+          "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+          "transliteration": "",
+          "translation": "My Lord, expand for me my chest and ease for me my task.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 20:25-26",
+          "sourceAr": "القرآن ٢٠:٢٥–٢٦"
+        },
+        {
+          "id": 9011,
+          "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          "transliteration": "",
+          "translation": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 2:201",
+          "sourceAr": "القرآن ٢:٢٠١"
+        },
+        {
+          "id": 9012,
+          "arabic": "رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
+          "transliteration": "",
+          "translation": "Our Lord, grant us mercy from Yourself and guide us rightly in our affair.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 18:10",
+          "sourceAr": "القرآن ١٨:١٠"
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "titleAr": "أدعية الكرب والصبر والفرج",
+      "titleEn": "Hardship, patience & relief",
+      "group": "DUA",
+      "tradition": "QURAN",
+      "featured": false,
+      "items": [
+        {
+          "id": 9013,
+          "arabic": "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, pour upon us patience, make our feet firm, and give us victory over the disbelieving people.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 2:250",
+          "sourceAr": "القرآن ٢:٢٥٠"
+        },
+        {
+          "id": 9014,
+          "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
+          "transliteration": "",
+          "translation": "Indeed we belong to Allah, and indeed to Him we will return.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 2:156",
+          "sourceAr": "القرآن ٢:١٥٦"
+        },
+        {
+          "id": 9015,
+          "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+          "transliteration": "",
+          "translation": "Allah is sufficient for us, and He is the best Disposer of affairs.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 3:173",
+          "sourceAr": "القرآن ٣:١٧٣"
+        },
+        {
+          "id": 9016,
+          "arabic": "لَا إِلَهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+          "transliteration": "",
+          "translation": "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 21:87",
+          "sourceAr": "القرآن ٢١:٨٧"
+        },
+        {
+          "id": 9017,
+          "arabic": "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ",
+          "transliteration": "",
+          "translation": "Indeed, adversity has touched me, and You are the most merciful of the merciful.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 21:83",
+          "sourceAr": "القرآن ٢١:٨٣"
+        },
+        {
+          "id": 9018,
+          "arabic": "رَبِّ نَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ",
+          "transliteration": "",
+          "translation": "My Lord, save me from the wrongdoing people.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 28:21",
+          "sourceAr": "القرآن ٢٨:٢١"
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "titleAr": "أدعية الأهل والوالدين والذرية",
+      "titleEn": "Family, parents & children",
+      "group": "DUA",
+      "tradition": "QURAN",
+      "featured": false,
+      "items": [
+        {
+          "id": 9019,
+          "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+          "transliteration": "",
+          "translation": "Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us leaders for the righteous.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 25:74",
+          "sourceAr": "القرآن ٢٥:٧٤"
+        },
+        {
+          "id": 9020,
+          "arabic": "رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ",
+          "transliteration": "",
+          "translation": "My Lord, grant me from among the righteous.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 37:100",
+          "sourceAr": "القرآن ٣٧:١٠٠"
+        },
+        {
+          "id": 9021,
+          "arabic": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+          "transliteration": "",
+          "translation": "My Lord, make me an establisher of prayer, and from my descendants. Our Lord, and accept my supplication.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 14:40",
+          "sourceAr": "القرآن ١٤:٤٠"
+        },
+        {
+          "id": 9022,
+          "arabic": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+          "transliteration": "",
+          "translation": "Our Lord, forgive me and my parents and the believers on the Day the account is established.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 14:41",
+          "sourceAr": "القرآن ١٤:٤١"
+        },
+        {
+          "id": 9023,
+          "arabic": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+          "transliteration": "",
+          "translation": "My Lord, have mercy upon them as they brought me up when I was small.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 17:24",
+          "sourceAr": "القرآن ١٧:٢٤"
+        },
+        {
+          "id": 9024,
+          "arabic": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ",
+          "transliteration": "",
+          "translation": "My Lord, enable me to be grateful for Your favour which You have bestowed upon me and upon my parents, and to do righteousness of which You approve. And admit me by Your mercy into the ranks of Your righteous servants.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 27:19",
+          "sourceAr": "القرآن ٢٧:١٩"
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "titleAr": "أدعية الرزق والحماية والأمن",
+      "titleEn": "Provision, protection & safety",
+      "group": "DUA",
+      "tradition": "QURAN",
+      "featured": false,
+      "items": [
+        {
+          "id": 9025,
+          "arabic": "رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+          "transliteration": "",
+          "translation": "My Lord, indeed I am, for whatever good You would send down to me, in need.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 28:24",
+          "sourceAr": "القرآن ٢٨:٢٤"
+        },
+        {
+          "id": 9026,
+          "arabic": "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ الظَّالِمِينَ وَنَجِّنَا بِرَحْمَتِكَ مِنَ الْقَوْمِ الْكَافِرِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, make us not a trial for the wrongdoing people, and save us by Your mercy from the disbelieving people.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 10:85-86",
+          "sourceAr": "القرآن ١٠:٨٥–٨٦"
+        },
+        {
+          "id": 9027,
+          "arabic": "رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَل لِّي مِن لَّدُنكَ سُلْطَانًا نَّصِيرًا",
+          "transliteration": "",
+          "translation": "My Lord, cause me to enter a sound entrance and to exit a sound exit, and grant me from Yourself a supporting authority.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 17:80",
+          "sourceAr": "القرآن ١٧:٨٠"
+        },
+        {
+          "id": 9028,
+          "arabic": "رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ",
+          "transliteration": "",
+          "translation": "Our Lord, upon You we have relied, and to You we have returned, and to You is the destination.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 60:4",
+          "sourceAr": "القرآن ٦٠:٤"
+        },
+        {
+          "id": 9029,
+          "arabic": "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, decide between us and our people in truth, and You are the best of those who give decision.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 7:89",
+          "sourceAr": "القرآن ٧:٨٩"
+        },
+        {
+          "id": 9030,
+          "arabic": "وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ",
+          "transliteration": "",
+          "translation": "My Lord, I seek refuge in You from the incitements of the devils, and I seek refuge in You, my Lord, lest they be present with me.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 23:97-98",
+          "sourceAr": "القرآن ٢٣:٩٧–٩٨"
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "titleAr": "أدعية الإيمان والآخرة",
+      "titleEn": "Faith & the Hereafter",
+      "group": "DUA",
+      "tradition": "QURAN",
+      "featured": false,
+      "items": [
+        {
+          "id": 9031,
+          "arabic": "رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الرَّاحِمِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, we have believed, so forgive us and have mercy upon us, and You are the best of the merciful.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 23:109",
+          "sourceAr": "القرآن ٢٣:١٠٩"
+        },
+        {
+          "id": 9032,
+          "arabic": "رَبَّنَا آمَنَّا بِمَا أَنزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ",
+          "transliteration": "",
+          "translation": "Our Lord, we have believed in what You revealed and have followed the messenger, so register us among the witnesses.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 3:53",
+          "sourceAr": "القرآن ٣:٥٣"
+        },
+        {
+          "id": 9033,
+          "arabic": "رَبَّنَا وَآتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ",
+          "transliteration": "",
+          "translation": "Our Lord, grant us what You promised us through Your messengers and do not disgrace us on the Day of Resurrection. Indeed, You do not fail in Your promise.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 3:194",
+          "sourceAr": "القرآن ٣:١٩٤"
+        },
+        {
+          "id": 9034,
+          "arabic": "رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ إِنَّ عَذَابَهَا كَانَ غَرَامًا",
+          "transliteration": "",
+          "translation": "Our Lord, avert from us the punishment of Hell. Indeed, its punishment is ever adhering.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 25:65",
+          "sourceAr": "القرآن ٢٥:٦٥"
+        },
+        {
+          "id": 9035,
+          "arabic": "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ",
+          "transliteration": "",
+          "translation": "Our Lord, You did not create this in vain; exalted are You. Then protect us from the punishment of the Fire.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 3:191",
+          "sourceAr": "القرآن ٣:١٩١"
+        },
+        {
+          "id": 9036,
+          "arabic": "رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "transliteration": "",
+          "translation": "Our Lord, perfect for us our light and forgive us. Indeed, You are over all things competent.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 66:8",
+          "sourceAr": "القرآن ٦٦:٨"
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "titleAr": "جوامع الدعاء",
+      "titleEn": "The most comprehensive du'as",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9037,
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+          "transliteration": "",
+          "translation": "O Allah, I ask You for guidance, piety, chastity and contentment.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2721",
+          "sourceAr": "صحيح مسلم ٢٧٢١"
+        },
+        {
+          "id": 9038,
+          "arabic": "اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ",
+          "transliteration": "",
+          "translation": "O Allah, set right my religion, which is the safeguard of my affairs; set right my worldly life, wherein is my livelihood; set right my Hereafter, to which is my return. Make life an increase for me in every good, and make death a relief for me from every evil.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2720",
+          "sourceAr": "صحيح مسلم ٢٧٢٠"
+        },
+        {
+          "id": 9039,
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ",
+          "transliteration": "",
+          "translation": "O Allah, I ask You for Paradise and seek refuge in You from the Fire.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 792",
+          "sourceAr": "سنن أبي داود ٧٩٢"
+        },
+        {
+          "id": 9040,
+          "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا",
+          "transliteration": "",
+          "translation": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet.",
+          "repeat": 3,
+          "sourceEn": "Sunan Abi Dawud 1529, Jami' at-Tirmidhi 3389",
+          "sourceAr": "سنن أبي داود ١٥٢٩، جامع الترمذي ٣٣٨٩"
+        },
+        {
+          "id": 9041,
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ، عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ، عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ",
+          "transliteration": "",
+          "translation": "O Allah, I ask You for all that is good, in this world and the Hereafter, what I know of it and what I do not know. And I seek refuge in You from all that is evil, in this world and the Hereafter, what I know of it and what I do not know.",
+          "repeat": 1,
+          "sourceEn": "Sunan Ibn Majah 3846",
+          "sourceAr": "سنن ابن ماجه ٣٨٤٦"
+        },
+        {
+          "id": 9042,
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ",
+          "transliteration": "",
+          "translation": "O Allah, I ask You for guidance and steadfastness.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2725",
+          "sourceAr": "صحيح مسلم ٢٧٢٥"
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "titleAr": "دعاء الهم والحزن والكرب",
+      "titleEn": "Worry, grief & distress",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9043,
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+          "transliteration": "",
+          "translation": "There is no deity except Allah, the Mighty, the Forbearing. There is no deity except Allah, Lord of the Magnificent Throne. There is no deity except Allah, Lord of the heavens, Lord of the earth, and Lord of the Noble Throne.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 6345, Sahih Muslim 2730",
+          "sourceAr": "صحيح البخاري ٦٣٤٥، صحيح مسلم ٢٧٣٠"
+        },
+        {
+          "id": 9044,
+          "arabic": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ",
+          "transliteration": "",
+          "translation": "O Allah, it is Your mercy that I hope for. Do not leave me to myself even for the blink of an eye, and set right all my affairs. There is no deity except You.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 5090",
+          "sourceAr": "سنن أبي داود ٥٠٩٠"
+        },
+        {
+          "id": 9045,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from anxiety and sorrow, from weakness and laziness, from miserliness and cowardice, from the burden of debt and from being overpowered by others.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 6369",
+          "sourceAr": "صحيح البخاري ٦٣٦٩"
+        },
+        {
+          "id": 9046,
+          "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+          "transliteration": "",
+          "translation": "Indeed we belong to Allah, and indeed to Him we will return. O Allah, reward me for my calamity and replace it for me with something better.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 918",
+          "sourceAr": "صحيح مسلم ٩١٨"
+        },
+        {
+          "id": 9047,
+          "arabic": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+          "transliteration": "",
+          "translation": "O Allah, nothing is easy except what You make easy, and You make sorrow easy when You will.",
+          "repeat": 1,
+          "sourceEn": "Sahih Ibn Hibban 974",
+          "sourceAr": "صحيح ابن حبان ٩٧٤"
+        },
+        {
+          "id": 9048,
+          "arabic": "اللَّهُ اللَّهُ رَبِّي لَا شَرِيكَ لَهُ",
+          "transliteration": "",
+          "translation": "Allah, Allah is my Lord; He has no partner.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 1525",
+          "sourceAr": "سنن أبي داود ١٥٢٥"
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "titleAr": "أدعية الحفظ من الأذى والسوء",
+      "titleEn": "Protection from harm",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9049,
+          "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          "transliteration": "",
+          "translation": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
+          "repeat": 3,
+          "sourceEn": "Sunan Abi Dawud 5088, Jami' at-Tirmidhi 3388",
+          "sourceAr": "سنن أبي داود ٥٠٨٨، جامع الترمذي ٣٣٨٨"
+        },
+        {
+          "id": 9050,
+          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          "transliteration": "",
+          "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+          "repeat": 3,
+          "sourceEn": "Sahih Muslim 2708",
+          "sourceAr": "صحيح مسلم ٢٧٠٨"
+        },
+        {
+          "id": 9051,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from the evil of what I have done and from the evil of what I have not done.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2716",
+          "sourceAr": "صحيح مسلم ٢٧١٦"
+        },
+        {
+          "id": 9052,
+          "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+          "transliteration": "",
+          "translation": "I seek refuge in Allah from Satan, the accursed.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 16:98",
+          "sourceAr": "القرآن ١٦:٩٨"
+        },
+        {
+          "id": 9053,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from the loss of Your favour, the change of Your protection, the suddenness of Your punishment, and from all that displeases You.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2739",
+          "sourceAr": "صحيح مسلم ٢٧٣٩"
+        },
+        {
+          "id": 9054,
+          "arabic": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+          "transliteration": "",
+          "translation": "Allah is sufficient for me. There is no deity except Him; upon Him I have relied, and He is Lord of the Magnificent Throne.",
+          "repeat": 7,
+          "sourceEn": "Qur'an 9:129",
+          "sourceAr": "القرآن ٩:١٢٩"
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "titleAr": "أدعية الشفاء والعافية",
+      "titleEn": "Health & healing",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9055,
+          "arabic": "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَاسَ، اشْفِ أَنْتَ الشَّافِي، لَا شَافِيَ إِلَّا أَنْتَ",
+          "transliteration": "",
+          "translation": "O Allah, Lord of mankind, remove the hardship. Heal, for You are the Healer; there is no healer except You.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 5675, Sahih Muslim 2191",
+          "sourceAr": "صحيح البخاري ٥٦٧٥، صحيح مسلم ٢١٩١"
+        },
+        {
+          "id": 9056,
+          "arabic": "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ",
+          "transliteration": "",
+          "translation": "I ask Allah the Mighty, Lord of the Magnificent Throne, to heal you.",
+          "repeat": 7,
+          "sourceEn": "Jami' at-Tirmidhi 2083, Sunan Abi Dawud 3106",
+          "sourceAr": "جامع الترمذي ٢٠٨٣، سنن أبي داود ٣١٠٦"
+        },
+        {
+          "id": 9057,
+          "arabic": "أَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+          "transliteration": "",
+          "translation": "I seek refuge in the might and power of Allah from the evil of what I feel and fear.",
+          "repeat": 7,
+          "sourceEn": "Sahih Muslim 2202",
+          "sourceAr": "صحيح مسلم ٢٢٠٢"
+        },
+        {
+          "id": 9058,
+          "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",
+          "transliteration": "",
+          "translation": "O Allah, grant health to my body; O Allah, grant health to my hearing; O Allah, grant health to my sight. There is no deity except You.",
+          "repeat": 3,
+          "sourceEn": "Sunan Abi Dawud 5090",
+          "sourceAr": "سنن أبي داود ٥٠٩٠"
+        },
+        {
+          "id": 9059,
+          "arabic": "بِسْمِ اللَّهِ أَرْقِيكَ مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ",
+          "transliteration": "",
+          "translation": "In the name of Allah I recite over you against everything that harms you, from the evil of every soul or an envious eye. May Allah heal you; in the name of Allah I recite over you.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2186",
+          "sourceAr": "صحيح مسلم ٢١٨٦"
+        },
+        {
+          "id": 9060,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُونِ، وَالْجُذَامِ، وَمِنْ سَيِّئِ الْأَسْقَامِ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from leprosy, madness, elephantiasis, and from evil diseases.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 1554",
+          "sourceAr": "سنن أبي داود ١٥٥٤"
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "titleAr": "أدعية الرزق وقضاء الدين",
+      "titleEn": "Provision & debt",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9061,
+          "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+          "transliteration": "",
+          "translation": "O Allah, suffice me with what You have made lawful against what You have made unlawful, and make me independent of all besides You by Your bounty.",
+          "repeat": 1,
+          "sourceEn": "Jami' at-Tirmidhi 3563",
+          "sourceAr": "جامع الترمذي ٣٥٦٣"
+        },
+        {
+          "id": 9062,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from disbelief and poverty, and I seek refuge in You from the punishment of the grave.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 5090",
+          "sourceAr": "سنن أبي داود ٥٠٩٠"
+        },
+        {
+          "id": 9063,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from the burden of debt and from being overpowered by others.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 1555",
+          "sourceAr": "سنن أبي داود ١٥٥٥"
+        },
+        {
+          "id": 9064,
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+          "transliteration": "",
+          "translation": "O Allah, I ask You for beneficial knowledge, wholesome provision, and accepted deeds.",
+          "repeat": 1,
+          "sourceEn": "Sunan Ibn Majah 925",
+          "sourceAr": "سنن ابن ماجه ٩٢٥"
+        },
+        {
+          "id": 9065,
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي كَفَانِي وَآوَانِي، وَأَطْعَمَنِي وَسَقَانِي",
+          "transliteration": "",
+          "translation": "Praise be to Allah, who has sufficed me, sheltered me, fed me, and given me drink.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2715",
+          "sourceAr": "صحيح مسلم ٢٧١٥"
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "titleAr": "أدعية العلم والقرآن",
+      "titleEn": "Knowledge & the Qur'an",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9066,
+          "arabic": "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا",
+          "transliteration": "",
+          "translation": "O Allah, benefit me by what You have taught me, teach me what will benefit me, and increase me in knowledge.",
+          "repeat": 1,
+          "sourceEn": "Jami' at-Tirmidhi 3599, Sunan Ibn Majah 251",
+          "sourceAr": "جامع الترمذي ٣٥٩٩، سنن ابن ماجه ٢٥١"
+        },
+        {
+          "id": 9067,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from knowledge that does not benefit, a heart that does not humble itself, a soul that is never satisfied, and a supplication that is not answered.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2722",
+          "sourceAr": "صحيح مسلم ٢٧٢٢"
+        },
+        {
+          "id": 9068,
+          "arabic": "اللَّهُمَّ فَقِّهْنِي فِي الدِّينِ",
+          "transliteration": "",
+          "translation": "O Allah, give me deep understanding of the religion.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 143",
+          "sourceAr": "صحيح البخاري ١٤٣"
+        },
+        {
+          "id": 9069,
+          "arabic": "اللَّهُمَّ ارْزُقْنِي حُبَّكَ، وَحُبَّ مَنْ يَنْفَعُنِي حُبُّهُ عِنْدَكَ",
+          "transliteration": "",
+          "translation": "O Allah, grant me Your love, and the love of those whose love benefits me with You.",
+          "repeat": 1,
+          "sourceEn": "Jami' at-Tirmidhi 3490",
+          "sourceAr": "جامع الترمذي ٣٤٩٠"
+        },
+        {
+          "id": 9070,
+          "arabic": "اللَّهُمَّ اجْعَلِ الْقُرْآنَ نُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي",
+          "transliteration": "",
+          "translation": "O Allah, make the Qur'an the light of my heart, the dispeller of my sorrow, and the remover of my anxiety.",
+          "repeat": 1,
+          "sourceEn": "Musnad Ahmad 3712",
+          "sourceAr": "مسند أحمد ٣٧١٢"
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "titleAr": "أدعية الاستغفار والتوبة",
+      "titleEn": "Istighfar & repentance",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9071,
+          "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "transliteration": "",
+          "translation": "O Allah, You are my Lord; there is no deity except You. You created me and I am Your servant. I keep Your covenant and promise as much as I am able. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me, and I acknowledge my sin, so forgive me, for none forgives sins except You.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 6306, Sahih Muslim 2702",
+          "sourceAr": "صحيح البخاري ٦٣٠٦، صحيح مسلم ٢٧٠٢"
+        },
+        {
+          "id": 9072,
+          "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+          "transliteration": "",
+          "translation": "I seek the forgiveness of Allah and turn to Him in repentance.",
+          "repeat": 100,
+          "sourceEn": "Sahih al-Bukhari 6307, Sahih Muslim 2702",
+          "sourceAr": "صحيح البخاري ٦٣٠٧، صحيح مسلم ٢٧٠٢"
+        },
+        {
+          "id": 9073,
+          "arabic": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ",
+          "transliteration": "",
+          "translation": "O Allah, forgive me all my sins: the small and the great, the first and the last, the open and the hidden.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 483",
+          "sourceAr": "صحيح مسلم ٤٨٣"
+        },
+        {
+          "id": 9074,
+          "arabic": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+          "transliteration": "",
+          "translation": "My Lord, forgive me and accept my repentance. Indeed, You are the Accepter of Repentance, the Most Merciful.",
+          "repeat": 3,
+          "sourceEn": "Sunan Abi Dawud 1516, Jami' at-Tirmidhi 3434",
+          "sourceAr": "سنن أبي داود ١٥١٦، جامع الترمذي ٣٤٣٤"
+        },
+        {
+          "id": 9075,
+          "arabic": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+          "transliteration": "",
+          "translation": "O Allah, I have wronged myself greatly, and none forgives sins except You. Grant me forgiveness from Yourself and have mercy on me. Indeed, You are the Forgiving, the Merciful.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 834, Sahih Muslim 2705",
+          "sourceAr": "صحيح البخاري ٨٣٤، صحيح مسلم ٢٧٠٥"
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "titleAr": "أدعية الحمد والصلاة على النبي ﷺ",
+      "titleEn": "Praise & blessings upon the Prophet",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9076,
+          "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ",
+          "transliteration": "",
+          "translation": "O Allah, to You belongs all praise as befits the majesty of Your face and the greatness of Your authority.",
+          "repeat": 1,
+          "sourceEn": "Sunan Ibn Majah 3808",
+          "sourceAr": "سنن ابن ماجه ٣٨٠٨"
+        },
+        {
+          "id": 9077,
+          "arabic": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+          "transliteration": "",
+          "translation": "O Allah, help me to remember You, to give thanks to You, and to worship You well.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 1522, Sunan an-Nasa'i 1303",
+          "sourceAr": "سنن أبي داود ١٥٢٢، سنن النسائي ١٣٠٣"
+        },
+        {
+          "id": 9078,
+          "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+          "transliteration": "",
+          "translation": "O Allah, send blessings upon Muhammad and upon the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy, Most Glorious.",
+          "repeat": 10,
+          "sourceEn": "Sahih al-Bukhari 3370, Sahih Muslim 406",
+          "sourceAr": "صحيح البخاري ٣٣٧٠، صحيح مسلم ٤٠٦"
+        },
+        {
+          "id": 9079,
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
+          "transliteration": "",
+          "translation": "Praise be to Allah, by whose favour good deeds are completed.",
+          "repeat": 1,
+          "sourceEn": "Sunan Ibn Majah 3803",
+          "sourceAr": "سنن ابن ماجه ٣٨٠٣"
+        },
+        {
+          "id": 9080,
+          "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+          "transliteration": "",
+          "translation": "Glory be to Allah and praise be to Him; glory be to Allah, the Almighty.",
+          "repeat": 3,
+          "sourceEn": "Sahih al-Bukhari 6682, Sahih Muslim 2694",
+          "sourceAr": "صحيح البخاري ٦٦٨٢، صحيح مسلم ٢٦٩٤"
+        },
+        {
+          "id": 9081,
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "transliteration": "",
+          "translation": "There is no deity except Allah alone, with no partner. To Him belongs all sovereignty and all praise, and He is over all things competent.",
+          "repeat": 100,
+          "sourceEn": "Sahih al-Bukhari 3293, Sahih Muslim 2691",
+          "sourceAr": "صحيح البخاري ٣٢٩٣، صحيح مسلم ٢٦٩١"
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "titleAr": "أدعية الزواج والذرية",
+      "titleEn": "Marriage & children",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9082,
+          "arabic": "بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+          "transliteration": "",
+          "translation": "May Allah bless you, and shower His blessings upon you, and join you both together in goodness.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 2130, Jami' at-Tirmidhi 1091",
+          "sourceAr": "سنن أبي داود ٢١٣٠، جامع الترمذي ١٠٩١"
+        },
+        {
+          "id": 9083,
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ",
+          "transliteration": "",
+          "translation": "O Allah, I ask You for her good and the good upon which You created her, and I seek refuge in You from her evil and the evil upon which You created her.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 2160",
+          "sourceAr": "سنن أبي داود ٢١٦٠"
+        },
+        {
+          "id": 9084,
+          "arabic": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+          "transliteration": "",
+          "translation": "I place you both under the protection of Allah's perfect words from every devil, every harmful creature, and every evil eye.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 3371",
+          "sourceAr": "صحيح البخاري ٣٣٧١"
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "titleAr": "أدعية الطعام والشراب والضيافة",
+      "titleEn": "Food, drink & guests",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9085,
+          "arabic": "بِسْمِ اللَّهِ",
+          "transliteration": "",
+          "translation": "In the name of Allah.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 3767",
+          "sourceAr": "سنن أبي داود ٣٧٦٧"
+        },
+        {
+          "id": 9086,
+          "arabic": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+          "transliteration": "",
+          "translation": "In the name of Allah at its beginning and its end.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 3767, Jami' at-Tirmidhi 1858",
+          "sourceAr": "سنن أبي داود ٣٧٦٧، جامع الترمذي ١٨٥٨"
+        },
+        {
+          "id": 9087,
+          "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ، وَأَطْعِمْنَا خَيْرًا مِنْهُ",
+          "transliteration": "",
+          "translation": "O Allah, bless it for us and feed us with something better than it.",
+          "repeat": 1,
+          "sourceEn": "Jami' at-Tirmidhi 3455",
+          "sourceAr": "جامع الترمذي ٣٤٥٥"
+        },
+        {
+          "id": 9088,
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+          "transliteration": "",
+          "translation": "Praise be to Allah, who has fed us, given us drink, and made us Muslims.",
+          "repeat": 1,
+          "sourceEn": "Jami' at-Tirmidhi 3457, Sunan Abi Dawud 3850",
+          "sourceAr": "جامع الترمذي ٣٤٥٧، سنن أبي داود ٣٨٥٠"
+        },
+        {
+          "id": 9089,
+          "arabic": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي، وَاسْقِ مَنْ سَقَانِي",
+          "transliteration": "",
+          "translation": "O Allah, feed the one who has fed me, and give drink to the one who has given me drink.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2055",
+          "sourceAr": "صحيح مسلم ٢٠٥٥"
+        },
+        {
+          "id": 9090,
+          "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+          "transliteration": "",
+          "translation": "O Allah, bless them in what You have provided them, and forgive them and have mercy on them.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2042",
+          "sourceAr": "صحيح مسلم ٢٠٤٢"
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "titleAr": "أدعية السفر",
+      "titleEn": "Travel",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9091,
+          "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ",
+          "transliteration": "",
+          "translation": "Glory be to the One who has subjected this to us, though we could not have subdued it ourselves; and indeed, to our Lord we will surely return.",
+          "repeat": 1,
+          "sourceEn": "Qur'an 43:13-14, Sunan Abi Dawud 2602",
+          "sourceAr": "القرآن ٤٣:١٣–١٤، سنن أبي داود ٢٦٠٢"
+        },
+        {
+          "id": 9092,
+          "arabic": "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمُنْقَلَبِ، وَسُوءِ الْمَنْظَرِ فِي الْأَهْلِ وَالْمَالِ",
+          "transliteration": "",
+          "translation": "O Allah, we ask You on this journey of ours for righteousness, piety, and deeds that please You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge in You from the hardship of travel, from a sorrowful return, and from seeing harm befall my family and wealth.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 1342",
+          "sourceAr": "صحيح مسلم ١٣٤٢"
+        },
+        {
+          "id": 9093,
+          "arabic": "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
+          "transliteration": "",
+          "translation": "Returning, repenting, worshipping, and praising our Lord.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 1342",
+          "sourceAr": "صحيح مسلم ١٣٤٢"
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "titleAr": "أدعية الخوف والغضب",
+      "titleEn": "Fear & anger",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9094,
+          "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+          "transliteration": "",
+          "translation": "I seek refuge in Allah from Satan, the accursed.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 3282, Sahih Muslim 2610",
+          "sourceAr": "صحيح البخاري ٣٢٨٢، صحيح مسلم ٢٦١٠"
+        },
+        {
+          "id": 9095,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الْأَعْدَاءِ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from overwhelming calamity, from being overtaken by misery, from an evil decree, and from the gloating of enemies.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 6347, Sahih Muslim 2707",
+          "sourceAr": "صحيح البخاري ٦٣٤٧، صحيح مسلم ٢٧٠٧"
+        },
+        {
+          "id": 9096,
+          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+          "transliteration": "",
+          "translation": "I seek refuge in Allah's perfect words from His anger and His punishment, from the evil of His servants, and from the incitements of the devils and their presence.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 3893, Jami' at-Tirmidhi 3528",
+          "sourceAr": "سنن أبي داود ٣٨٩٣، جامع الترمذي ٣٥٢٨"
+        },
+        {
+          "id": 9097,
+          "arabic": "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ",
+          "transliteration": "",
+          "translation": "O Allah, we place You before them, and we seek refuge in You from their evil.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 1537",
+          "sourceAr": "سنن أبي داود ١٥٣٧"
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "titleAr": "أدعية القلب وحسن الخلق",
+      "titleEn": "The heart & good character",
+      "group": "DUA",
+      "tradition": "SUNNAH",
+      "featured": false,
+      "items": [
+        {
+          "id": 9098,
+          "arabic": "اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ، فَإِنَّهُ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ، وَاصْرِفْ عَنِّي سَيِّئَهَا، فَإِنَّهُ لَا يَصْرِفُ عَنِّي سَيِّئَهَا إِلَّا أَنْتَ",
+          "transliteration": "",
+          "translation": "O Allah, guide me to the best of character, for none can guide to its best except You; and turn away from me its worst, for none can turn away its worst from me except You.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 771",
+          "sourceAr": "صحيح مسلم ٧٧١"
+        },
+        {
+          "id": 9099,
+          "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+          "transliteration": "",
+          "translation": "O Turner of hearts, make my heart firm upon Your religion.",
+          "repeat": 1,
+          "sourceEn": "Jami' at-Tirmidhi 3522",
+          "sourceAr": "جامع الترمذي ٣٥٢٢"
+        },
+        {
+          "id": 9100,
+          "arabic": "اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
+          "transliteration": "",
+          "translation": "O Allah, Director of hearts, direct our hearts to Your obedience.",
+          "repeat": 1,
+          "sourceEn": "Sahih Muslim 2654",
+          "sourceAr": "صحيح مسلم ٢٦٥٤"
+        },
+        {
+          "id": 9101,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي، وَمِنْ شَرِّ بَصَرِي، وَمِنْ شَرِّ لِسَانِي، وَمِنْ شَرِّ قَلْبِي، وَمِنْ شَرِّ مَنِيِّي",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from the evil of my hearing, the evil of my sight, the evil of my tongue, the evil of my heart, and the evil of my desires.",
+          "repeat": 1,
+          "sourceEn": "Sunan Abi Dawud 1551, Jami' at-Tirmidhi 3544",
+          "sourceAr": "سنن أبي داود ١٥٥١، جامع الترمذي ٣٥٤٤"
+        },
+        {
+          "id": 9102,
+          "arabic": "اللَّهُمَّ اجْعَلْ لِي فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَاجْعَلْ لِي فِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا، وَاجْعَلْ مِنْ خَلْفِي نُورًا، وَمِنْ أَمَامِي نُورًا، وَاجْعَلْ مِنْ فَوْقِي نُورًا، وَمِنْ تَحْتِي نُورًا، اللَّهُمَّ أَعْطِنِي نُورًا",
+          "transliteration": "",
+          "translation": "O Allah, place light in my heart, light on my tongue, light in my hearing, light in my sight, light behind me, light before me, light above me, and light below me. O Allah, grant me light.",
+          "repeat": 1,
+          "sourceEn": "Sahih al-Bukhari 6316",
+          "sourceAr": "صحيح البخاري ٦٣١٦"
+        },
+        {
+          "id": 9103,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ مُنْكَرَاتِ الْأَخْلَاقِ وَالْأَعْمَالِ وَالْأَهْوَاءِ",
+          "transliteration": "",
+          "translation": "O Allah, I seek refuge in You from reprehensible character, deeds, and desires.",
+          "repeat": 1,
+          "sourceEn": "Jami' at-Tirmidhi 3591",
+          "sourceAr": "جامع الترمذي ٣٥٩١"
+        }
+      ]
+    }
+  ]
+}

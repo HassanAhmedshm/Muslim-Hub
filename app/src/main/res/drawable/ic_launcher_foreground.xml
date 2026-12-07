@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 8-pointed Rub el Hizb star: diamond + square, cream -->
+    <path
+        android:fillColor="#F6F1E3"
+        android:pathData="M54,22 L86,54 L54,86 L22,54 Z" />
+    <path
+        android:fillColor="#F6F1E3"
+        android:pathData="M31.4,31.4 L76.6,31.4 L76.6,76.6 L31.4,76.6 Z" />
+
+    <!-- Gold crescent -->
+    <path
+        android:fillColor="#E7C27F"
+        android:pathData="M68.74,57.68 A14,14 0 1,1 55.4,41.01 A11,11 0 0,0 68.74,57.68 Z" />
+</vector>

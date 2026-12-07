@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_primary">#68B98D</color>
+    <color name="gold_accent">#7EC59F</color>
+    <color name="widget_bg">#121613</color>
+    <color name="widget_bg_stroke">#37443B</color>
+    <color name="widget_surface">#1B211D</color>
+    <color name="widget_primary">#68B98D</color>
+    <color name="widget_on_primary">#0D1912</color>
+    <color name="widget_accent">#7EC59F</color>
+    <color name="widget_pill_bg">#23372B</color>
+    <color name="widget_text_primary">#ECEFE9</color>
+    <color name="widget_text_secondary">#A4B0A6</color>
+    <color name="widget_divider">#313E35</color>
+</resources>

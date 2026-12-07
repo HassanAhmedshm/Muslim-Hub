@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مسلم هب</string>
+    <string name="widget_prayer_times_desc">مواقيت الصلاة اليومية والصلاة القادمة</string>
+    <string name="widget_random_hadith_desc">حديث نبوي قصير مع الترجمة والشرح عند الضغط</string>
+    <string name="widget_random_dhikr_desc">ذكر عشوائي مع زر للتبديل السريع</string>
+    <string name="widget_prayer_times_label">مواقيت الصلاة</string>
+    <string name="widget_random_hadith_label">حديث قصير</string>
+    <string name="widget_random_dhikr_label">ذكر يومي</string>
+    <string name="channel_prayer_name">تنبيهات الصلاة</string>
+    <string name="channel_adhan_name">تشغيل الأذان</string>
+    <string name="channel_dhikr_name">تذكير الأذكار</string>
+</resources>

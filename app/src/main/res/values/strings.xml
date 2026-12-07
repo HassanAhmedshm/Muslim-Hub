@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Muslim Hub</string>
+    <string name="widget_prayer_times_desc">Today\'s prayer times and upcoming prayer countdown</string>
+    <string name="widget_random_hadith_desc">Random short authentic Hadith with tap-to-read explanation</string>
+    <string name="widget_random_dhikr_desc">Random authentic Dhikr with instant shuffle</string>
+    <string name="widget_prayer_times_label">Prayer Times</string>
+    <string name="widget_random_hadith_label">Short Hadith</string>
+    <string name="widget_random_dhikr_label">Daily Dhikr</string>
+    <string name="channel_prayer_name">Prayer Reminders</string>
+    <string name="channel_adhan_name">Adhan Playback</string>
+    <string name="channel_dhikr_name">Dhikr Reminders</string>
+</resources>
