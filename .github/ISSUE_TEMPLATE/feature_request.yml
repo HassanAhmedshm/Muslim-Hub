@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest an improvement, new calculation option, widget enhancement, or translation
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: Concise summary of what you'd like to see added or improved.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem / Motivation
+      description: What problem does this solve, or why would it be helpful?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution (Optional)
+      description: Any thoughts on how it should work or look in the app?
+    validations:
+      required: false

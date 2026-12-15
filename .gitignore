@@ -23,3 +23,5 @@ device-*.png
 device-*.xml
 *.log
 remote_adhans/
+keystore.properties
+*.p12
