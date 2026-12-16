@@ -427,6 +427,16 @@ fun HadithDetailScreen(
                                 }
                             }
 
+                            Spacer(Modifier.height(12.dp))
+                            Text(
+                                text = strings.hadeethEncAttribution,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 4.dp)
+                            )
+
                             Spacer(Modifier.height(20.dp))
                         }
                     }

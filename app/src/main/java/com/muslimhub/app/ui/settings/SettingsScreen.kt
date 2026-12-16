@@ -35,6 +35,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
 import com.muslimhub.app.ui.icons.AppIcons
 import androidx.compose.material3.AlertDialog
@@ -65,14 +66,18 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
@@ -95,6 +100,7 @@ import com.muslimhub.app.data.model.ArabicFontType
 import com.muslimhub.app.data.model.CalcMethodOption
 import com.muslimhub.app.data.model.ControlStyle
 import com.muslimhub.app.data.model.DhikrFrequency
+import com.muslimhub.app.data.model.FontBounds
 import com.muslimhub.app.data.model.HighLatitudeOption
 import com.muslimhub.app.data.model.MadhabOption
 import com.muslimhub.app.data.model.PrayerType
@@ -107,6 +113,8 @@ import com.muslimhub.app.ui.components.FontStepperRow
 import com.muslimhub.app.ui.components.MushafFramedQuranCard
 import com.muslimhub.app.ui.components.ResponsiveScreenContainer
 import com.muslimhub.app.ui.components.TajweedLegendGrid
+import kotlinx.coroutines.launch
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -127,7 +135,13 @@ fun SettingsScreen(
     val isDark = LocalIsDarkTheme.current
 
     val scrollState = rememberScrollState()
+    val scope = rememberCoroutineScope()
     val adhanSectionRequester = remember { BringIntoViewRequester() }
+    var libraryCacheBytes by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(Unit) {
+        libraryCacheBytes = container.hadithRepository.offlineHadithCacheBytes() +
+            container.islamHouseRepository.cacheBytes()
+    }
     LaunchedEffect(focusAdhanSection) {
         if (focusAdhanSection) {
             withFrameNanos { }
@@ -203,19 +217,36 @@ fun SettingsScreen(
                     Spacer(Modifier.height(14.dp))
                     Text(strings.themeModeLabel, style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(6.dp))
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                        val modes = listOf(
-                            ThemeMode.SYSTEM to strings.themeSystem,
-                            ThemeMode.LIGHT to strings.themeLight,
-                            ThemeMode.DARK to strings.themeDark
-                        )
-                        modes.forEachIndexed { idx, (mode, label) ->
-                            SegmentedButton(
-                                selected = settings.themeMode == mode,
-                                onClick = { vm.setThemeMode(mode) },
-                                shape = SegmentedButtonDefaults.itemShape(index = idx, count = modes.size),
-                                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                            )
+                    val modes = listOf(
+                        ThemeMode.SYSTEM to strings.themeSystem,
+                        ThemeMode.LIGHT to strings.themeLight,
+                        ThemeMode.DARK to strings.themeDark
+                    )
+                    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+                    val effectiveScale = settings.uiFontScale * LocalDensity.current.fontScale
+                    if (screenWidthDp < 520 && effectiveScale >= 1.35f) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            modes.forEach { (mode, label) ->
+                                FilterChip(
+                                    selected = settings.themeMode == mode,
+                                    onClick = { vm.setThemeMode(mode) },
+                                    label = { Text(label) }
+                                )
+                            }
+                        }
+                    } else {
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            modes.forEachIndexed { idx, (mode, label) ->
+                                SegmentedButton(
+                                    selected = settings.themeMode == mode,
+                                    onClick = { vm.setThemeMode(mode) },
+                                    shape = SegmentedButtonDefaults.itemShape(index = idx, count = modes.size),
+                                    label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                                )
+                            }
                         }
                     }
                 }
@@ -256,10 +287,10 @@ fun SettingsScreen(
                     FontStepperRow(
                         title = strings.arabicFontSizeLabel,
                         valueText = "${settings.arabicFontSizeSp} sp",
-                        canDecrease = settings.arabicFontSizeSp > 16,
-                        canIncrease = settings.arabicFontSizeSp < 48,
-                        onDecrease = { vm.setArabicFontSizeSp(settings.arabicFontSizeSp - 2) },
-                        onIncrease = { vm.setArabicFontSizeSp(settings.arabicFontSizeSp + 2) }
+                        canDecrease = settings.arabicFontSizeSp > FontBounds.MIN_ARABIC_FONT_SP,
+                        canIncrease = settings.arabicFontSizeSp < FontBounds.MAX_ARABIC_FONT_SP,
+                        onDecrease = { vm.setArabicFontSizeSp(FontBounds.stepArabicFontSize(settings.arabicFontSizeSp, increase = false)) },
+                        onIncrease = { vm.setArabicFontSizeSp(FontBounds.stepArabicFontSize(settings.arabicFontSizeSp, increase = true)) }
                     )
 
                     Spacer(Modifier.height(8.dp))
@@ -287,13 +318,14 @@ fun SettingsScreen(
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
 
+                    val uiPercent = FontBounds.uiFontScalePercent(settings.uiFontScale)
                     FontStepperRow(
                         title = strings.uiFontSizeLabel,
-                        valueText = "${(settings.uiFontScale * 100).toInt()}%",
-                        canDecrease = settings.uiFontScale > 0.86f,
-                        canIncrease = settings.uiFontScale < 1.44f,
-                        onDecrease = { vm.setUiFontScale((settings.uiFontScale - 0.1f).coerceIn(0.85f, 1.45f)) },
-                        onIncrease = { vm.setUiFontScale((settings.uiFontScale + 0.1f).coerceIn(0.85f, 1.45f)) }
+                        valueText = "$uiPercent%",
+                        canDecrease = uiPercent > 85,
+                        canIncrease = uiPercent < 200,
+                        onDecrease = { vm.setUiFontScale(FontBounds.stepUiFontScale(settings.uiFontScale, increase = false)) },
+                        onIncrease = { vm.setUiFontScale(FontBounds.stepUiFontScale(settings.uiFontScale, increase = true)) }
                     )
 
                     Spacer(Modifier.height(8.dp))
@@ -358,10 +390,10 @@ fun SettingsScreen(
                         FontStepperRow(
                             title = strings.quranFontSizeLabel,
                             valueText = "${settings.quranFontSizeSp} sp",
-                            canDecrease = settings.quranFontSizeSp > 18,
-                            canIncrease = settings.quranFontSizeSp < 64,
-                            onDecrease = { vm.setQuranFontSizeSp(settings.quranFontSizeSp - 4) },
-                            onIncrease = { vm.setQuranFontSizeSp(settings.quranFontSizeSp + 4) }
+                            canDecrease = settings.quranFontSizeSp > FontBounds.MIN_QURAN_FONT_SP,
+                            canIncrease = settings.quranFontSizeSp < FontBounds.MAX_QURAN_FONT_SP,
+                            onDecrease = { vm.setQuranFontSizeSp(FontBounds.stepQuranFontSize(settings.quranFontSizeSp, increase = false)) },
+                            onIncrease = { vm.setQuranFontSizeSp(FontBounds.stepQuranFontSize(settings.quranFontSizeSp, increase = true)) }
                         )
 
                         Spacer(Modifier.height(10.dp))
@@ -689,6 +721,63 @@ fun SettingsScreen(
                     )
                 }
 
+                Spacer(Modifier.height(14.dp))
+
+                // 8. Sources & Attribution + Offline Cache Management
+                SettingsSectionCard(title = strings.sectionSourcesAttribution) {
+                    AttributionRow(
+                        title = "HadeethEnc.com",
+                        description = strings.sourcesHadeethEncDesc
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp))
+                    AttributionRow(
+                        title = "IslamHouse.com",
+                        description = strings.sourcesIslamHouseDesc
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp))
+                    AttributionRow(
+                        title = "KFGQPC",
+                        description = strings.sourcesKfgqpcDesc
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp))
+                    AttributionRow(
+                        title = "Batoul Apps (Adhan)",
+                        description = strings.sourcesAdhanDesc
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+                    val cacheLabel = formatCacheSize(libraryCacheBytes, strings.libraryCacheEmpty)
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                container.hadithRepository.clearOfflineHadithCache()
+                                container.islamHouseRepository.clearCache()
+                                libraryCacheBytes = 0L
+                                Toast.makeText(
+                                    context,
+                                    strings.libraryCacheClearedToast,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        },
+                        enabled = libraryCacheBytes > 0L,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                    ) {
+                        Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(strings.clearLibraryCacheLabel)
+                            Text(
+                                text = strings.clearLibraryCacheSubFormat(cacheLabel),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+
                 Spacer(Modifier.height(24.dp))
             }
         }
@@ -953,6 +1042,40 @@ private fun OffsetRow(
             )
             OutlinedButton(onClick = { if (value < max) onChange(value + 1) }) { Text("+") }
         }
+    }
+}
+
+@Composable
+private fun AttributionRow(
+    title: String,
+    description: String
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = description,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+private fun formatCacheSize(bytes: Long, emptyLabel: String): String {
+    if (bytes <= 0L) return emptyLabel
+    val kb = bytes / 1024.0
+    return if (kb < 1024.0) {
+        String.format(Locale.US, "%.0f KB", kb.coerceAtLeast(1.0))
+    } else {
+        String.format(Locale.US, "%.1f MB", kb / 1024.0)
     }
 }
 

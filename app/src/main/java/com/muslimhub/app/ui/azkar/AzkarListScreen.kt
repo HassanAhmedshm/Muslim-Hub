@@ -43,13 +43,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.muslimhub.app.core.AppContainer
 import com.muslimhub.app.core.theme.LocalAppLanguage
 import com.muslimhub.app.core.theme.LocalAppStrings
+import com.muslimhub.app.core.theme.LocalUserSettings
 import com.muslimhub.app.data.model.AzkarCategory
 import com.muslimhub.app.data.model.AzkarGroup
 import com.muslimhub.app.data.model.UserSettings
@@ -138,11 +142,13 @@ fun AzkarListScreen(
                     )
                     Spacer(Modifier.height(8.dp))
 
+                    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+                    val effectiveScale = settings.uiFontScale * LocalDensity.current.fontScale
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
-                        maxItemsInEachRow = 2
+                        maxItemsInEachRow = if (screenWidthDp < 520 && effectiveScale >= 1.45f) 1 else 2
                     ) {
                         // Favorites shortcut card
                         FeaturedChapterCard(
@@ -317,6 +323,8 @@ private fun AzkarChapterRow(
     onClick: () -> Unit
 ) {
     val strings = LocalAppStrings.current
+    val settings = LocalUserSettings.current
+    val badgeSize = (38f * settings.uiFontScale.coerceIn(1f, 1.5f)).dp
     val total = category.items.size
     val completed = total > 0 && doneCount >= total
 
@@ -338,7 +346,7 @@ private fun AzkarChapterRow(
             Surface(
                 shape = CircleShape,
                 color = if (completed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.size(38.dp)
+                modifier = Modifier.size(badgeSize)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     if (completed) {
@@ -351,14 +359,20 @@ private fun AzkarChapterRow(
                     } else if (isDua) {
                         Text(
                             text = "د",
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontSize = (14f * settings.uiFontScale.coerceIn(1f, 1.4f)).sp
+                            ),
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            maxLines = 1
                         )
                     } else {
                         Text(
                             text = "${category.id}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontSize = (12f * settings.uiFontScale.coerceIn(1f, 1.4f)).sp
+                            ),
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            maxLines = 1
                         )
                     }
                 }

@@ -64,11 +64,13 @@ import com.muslimhub.app.core.quran.TajweedRule
 import com.muslimhub.app.core.theme.LocalAppLanguage
 import com.muslimhub.app.core.theme.LocalAppStrings
 import com.muslimhub.app.core.theme.LocalIsDarkTheme
+import com.muslimhub.app.core.theme.LocalUserSettings
 import com.muslimhub.app.core.theme.arabicFontFamily
 import com.muslimhub.app.core.theme.quranFontFamily
 import com.muslimhub.app.core.theme.quranFontFromArabic
 import com.muslimhub.app.data.model.ArabicFontType
 import com.muslimhub.app.data.model.ControlStyle
+import com.muslimhub.app.data.model.FontBounds
 import com.muslimhub.app.data.model.QuranFontType
 import com.muslimhub.app.data.model.UserSettings
 import com.muslimhub.app.data.preferences.UserPreferencesRepository
@@ -92,13 +94,23 @@ fun ResponsiveScreenContainer(
     horizontalPadding: Dp = adaptiveHorizontalMarginDp(),
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val userSettings = LocalUserSettings.current
+    val maxContentWidth = when {
+        userSettings.uiFontScale > 1.6f ||
+            userSettings.arabicFontSizeSp > 48 ||
+            userSettings.quranFontSizeSp > 60 -> 960.dp
+        userSettings.uiFontScale > 1.25f ||
+            userSettings.arabicFontSizeSp > 32 ||
+            userSettings.quranFontSizeSp > 40 -> 800.dp
+        else -> 680.dp
+    }
     Box(
         modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
             modifier = Modifier
-                .widthIn(max = 680.dp)
+                .widthIn(max = maxContentWidth)
                 .fillMaxWidth()
                 .padding(horizontal = horizontalPadding),
             content = content
@@ -380,10 +392,18 @@ fun QuickTypographySheet(
             FontStepperRow(
                 title = strings.arabicFontSizeLabel,
                 valueText = "${settings.arabicFontSizeSp} sp",
-                canDecrease = settings.arabicFontSizeSp > 16,
-                canIncrease = settings.arabicFontSizeSp < 48,
-                onDecrease = { scope.launch { prefs.setArabicFontSizeSp(settings.arabicFontSizeSp - 2) } },
-                onIncrease = { scope.launch { prefs.setArabicFontSizeSp(settings.arabicFontSizeSp + 2) } }
+                canDecrease = settings.arabicFontSizeSp > FontBounds.MIN_ARABIC_FONT_SP,
+                canIncrease = settings.arabicFontSizeSp < FontBounds.MAX_ARABIC_FONT_SP,
+                onDecrease = {
+                    scope.launch {
+                        prefs.setArabicFontSizeSp(FontBounds.stepArabicFontSize(settings.arabicFontSizeSp, increase = false))
+                    }
+                },
+                onIncrease = {
+                    scope.launch {
+                        prefs.setArabicFontSizeSp(FontBounds.stepArabicFontSize(settings.arabicFontSizeSp, increase = true))
+                    }
+                }
             )
 
             Row(
@@ -413,13 +433,22 @@ fun QuickTypographySheet(
             }
 
             // UI & Translation Scale + Bold
+            val uiPercent = FontBounds.uiFontScalePercent(settings.uiFontScale)
             FontStepperRow(
                 title = strings.uiFontSizeLabel,
-                valueText = "${(settings.uiFontScale * 100).toInt()}%",
-                canDecrease = settings.uiFontScale > 0.86f,
-                canIncrease = settings.uiFontScale < 1.44f,
-                onDecrease = { scope.launch { prefs.setUiFontScale((settings.uiFontScale - 0.1f).coerceIn(0.85f, 1.45f)) } },
-                onIncrease = { scope.launch { prefs.setUiFontScale((settings.uiFontScale + 0.1f).coerceIn(0.85f, 1.45f)) } }
+                valueText = "$uiPercent%",
+                canDecrease = uiPercent > 85,
+                canIncrease = uiPercent < 200,
+                onDecrease = {
+                    scope.launch {
+                        prefs.setUiFontScale(FontBounds.stepUiFontScale(settings.uiFontScale, increase = false))
+                    }
+                },
+                onIncrease = {
+                    scope.launch {
+                        prefs.setUiFontScale(FontBounds.stepUiFontScale(settings.uiFontScale, increase = true))
+                    }
+                }
             )
 
             Row(
@@ -473,10 +502,18 @@ fun QuickTypographySheet(
                     FontStepperRow(
                         title = strings.quranFontSizeLabel,
                         valueText = "${settings.quranFontSizeSp} sp",
-                        canDecrease = settings.quranFontSizeSp > 18,
-                        canIncrease = settings.quranFontSizeSp < 64,
-                        onDecrease = { scope.launch { prefs.setQuranFontSizeSp(settings.quranFontSizeSp - 4) } },
-                        onIncrease = { scope.launch { prefs.setQuranFontSizeSp(settings.quranFontSizeSp + 4) } }
+                        canDecrease = settings.quranFontSizeSp > FontBounds.MIN_QURAN_FONT_SP,
+                        canIncrease = settings.quranFontSizeSp < FontBounds.MAX_QURAN_FONT_SP,
+                        onDecrease = {
+                            scope.launch {
+                                prefs.setQuranFontSizeSp(FontBounds.stepQuranFontSize(settings.quranFontSizeSp, increase = false))
+                            }
+                        },
+                        onIncrease = {
+                            scope.launch {
+                                prefs.setQuranFontSizeSp(FontBounds.stepQuranFontSize(settings.quranFontSizeSp, increase = true))
+                            }
+                        }
                     )
 
                     Text(strings.quranFontTypeLabel, style = MaterialTheme.typography.titleSmall)

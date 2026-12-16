@@ -14,7 +14,7 @@
 
 **Free forever — no ads, no analytics, no accounts.**
 
-1. Download **`Muslim-Hub-v1.0.2.apk`** from the [**Latest GitHub Release**](https://github.com/HassanAhmedshm/Muslim-Hub/releases/latest).
+1. Download **`Muslim-Hub-v1.1.0.apk`** from the [**Latest GitHub Release**](https://github.com/HassanAhmedshm/Muslim-Hub/releases/latest).
 2. Open the APK on your Android 8.0+ phone (enable *Install unknown apps* for your browser or file manager if prompted).
 3. Verify the APK's **SHA-256 checksum** against the hash published in the release notes if you want to confirm file integrity.
 
@@ -52,7 +52,8 @@ https://github.com/HassanAhmedshm/Muslim-Hub
   - Uses `TYPE_ROTATION_VECTOR` with `TYPE_ACCELEROMETER` + `TYPE_MAGNETIC_FIELD` fallback, true-north `GeomagneticField` magnetic declination compensation, display-rotation & vertical-hold axis remapping, and circular sin/cos low-pass smoothing.
 - **Azkar, Duas, Hadith, Tajweed & Tasbih (`ui/`, `data/repository/`, `core/quran/TajweedRenderer.kt`)**
   - Bundled `azkar.json` (**132 categories** of Hisn al-Muslim with Uthmanic Quran excerpts), `duas.json` (**19 curated categories** from the Qur'an & Sunnah), and `hadiths.json` (**104 Hadiths across 7 categories** with bilingual explanations).
-  - Live online browsing and search via [`HadeethEnc.com`](https://hadeethenc.com) (`HadeethEncApiClient`) with offline bookmark caching.
+  - Live online browsing and search via [`HadeethEnc.com`](https://hadeethenc.com) (`HadeethEncApiClient`) with offline category caching, automatic offline fallback for opened hadiths, and bookmark caching.
+  - **Bilingual Islamic Library (`ui/library/`, `IslamHouseApiClient`, `IslamHouseRepository`)** powered by [`IslamHouse.com`](https://islamhouse.com) — browse Arabic & English books, articles, and audio lectures with attachment links, offline list caching, and bookmarks.
   - 8-rule `TajweedRenderer` (light and dark palettes) for Quranic excerpts inside Azkar, plus `TasbihRepository` counters and presets.
 - **Home-Screen Widgets (`widget/`)**
   - `PrayerTimesWidgetProvider` (adaptive regular & compact layouts), `RandomHadithWidgetProvider`, and `RandomDhikrWidgetProvider`, kept fresh through `WidgetUpdater`.
@@ -71,7 +72,7 @@ Muslim Hub requests only the permissions required for its features — nothing i
 | `RECEIVE_BOOT_COMPLETED` | Automatically restoring scheduled prayer alarms after a phone restart. |
 | `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Playing full Adhan audio reliably while the screen is locked. |
 | `VIBRATE` / `WAKE_LOCK` | Alarm vibration and ensuring the alarm plays when waking the device. |
-| `INTERNET` / `ACCESS_NETWORK_STATE` | Used **only** when you choose to download an optional Adhan track from GitHub or browse/search online Hadiths on HadeethEnc. |
+| `INTERNET` / `ACCESS_NETWORK_STATE` | Used **only** when you choose to download an optional Adhan track from GitHub, browse/cache online Hadiths from HadeethEnc.com, or browse the Islamic Library from IslamHouse.com. |
 
 ---
 
@@ -124,4 +125,5 @@ Contributions, bug reports, translations, and feature ideas are warmly welcomed!
 - **Libraries & APIs:**
   - Astronomical prayer & Qiblah math by [`batoulapps/adhan-java`](https://github.com/batoulapps/adhan-java).
   - Online Hadith encyclopedia powered by [`HadeethEnc.com`](https://hadeethenc.com).
+  - Bilingual Islamic books, articles, and audio library powered by [`IslamHouse.com`](https://islamhouse.com).
   - On-demand compressed Adhan audio catalog hosted at [`HassanAhmedshm/muslim-hub-adhans`](https://github.com/HassanAhmedshm/muslim-hub-adhans).

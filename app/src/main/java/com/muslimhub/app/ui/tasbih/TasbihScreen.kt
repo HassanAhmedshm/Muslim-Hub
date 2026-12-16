@@ -90,6 +90,7 @@ import com.muslimhub.app.core.theme.LocalAppLanguage
 import com.muslimhub.app.core.theme.LocalAppStrings
 import com.muslimhub.app.core.theme.arabicFontFamily
 import com.muslimhub.app.data.model.AppLanguage
+import com.muslimhub.app.data.model.FontBounds
 import com.muslimhub.app.data.model.UserSettings
 import com.muslimhub.app.ui.components.ResponsiveScreenContainer
 import com.muslimhub.app.ui.components.adaptiveHorizontalMarginDp
@@ -245,10 +246,13 @@ fun TasbihScreen(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                                val tasbihFontSize = (settings.arabicFontSizeSp + 4)
+                                    .coerceAtMost(FontBounds.MAX_ARABIC_FONT_SP + 4)
                                 Text(
                                     text = active.arabic,
                                     fontFamily = arabicFontFamily(settings.arabicFontType),
-                                    fontSize = (settings.arabicFontSizeSp + 4).coerceAtMost(46).sp,
+                                    fontSize = tasbihFontSize.sp,
+                                    lineHeight = (tasbihFontSize * 1.45f).sp,
                                     fontWeight = if (settings.arabicFontBold) FontWeight.Bold else FontWeight.Normal,
                                     textAlign = TextAlign.Center,
                                     style = MaterialTheme.typography.headlineMedium.copy(
@@ -288,9 +292,9 @@ fun TasbihScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     val circleSize = if (isRandomMode) {
-                        (maxWidth * 0.72f).coerceIn(220.dp, 276.dp)
+                        (maxWidth * 0.72f).coerceIn(220.dp, 360.dp)
                     } else {
-                        (maxWidth * 0.56f).coerceIn(170.dp, 215.dp)
+                        (maxWidth * 0.56f).coerceIn(170.dp, 280.dp)
                     }
                     val progress = if (effectiveTarget > 0) {
                         (currentCount.toFloat() / effectiveTarget.toFloat()).coerceIn(0f, 1f)
@@ -377,16 +381,21 @@ fun TasbihScreen(
                                         },
                                         label = "randomDhikrInsideCircle"
                                     ) { dhikr ->
+                                        val baseSize = when {
+                                            dhikr.arabic.length > 48 -> 18f
+                                            dhikr.arabic.length > 28 -> 21f
+                                            else -> 25f
+                                        }
+                                        val arabicScale = (settings.arabicFontSizeSp / 22f).coerceIn(0.9f, 1.5f)
+                                        val circleScale = (circleSize.value / 250f).coerceIn(1f, 1.35f)
+                                        val randomDhikrSp = (baseSize * arabicScale.coerceAtMost(circleScale * 1.25f))
+                                            .coerceIn(16f, 36f)
                                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                             Text(
                                                 text = dhikr.arabic,
                                                 fontFamily = arabicFontFamily(settings.arabicFontType),
-                                                fontSize = when {
-                                                    dhikr.arabic.length > 48 -> 18.sp
-                                                    dhikr.arabic.length > 28 -> 21.sp
-                                                    else -> 25.sp
-                                                },
-                                                lineHeight = 32.sp,
+                                                fontSize = randomDhikrSp.sp,
+                                                lineHeight = (randomDhikrSp * 1.32f).sp,
                                                 fontWeight = if (settings.arabicFontBold) FontWeight.Bold else FontWeight.Medium,
                                                 color = MaterialTheme.colorScheme.onSurface,
                                                 textAlign = TextAlign.Center,
@@ -409,10 +418,11 @@ fun TasbihScreen(
                                     )
                                 }
                             } else {
+                                val countSp = (44f * settings.uiFontScale.coerceIn(1f, 1.4f)).coerceAtMost(62f)
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(
                                         text = "$currentCount",
-                                        style = MaterialTheme.typography.displaySmall.copy(fontSize = 44.sp),
+                                        style = MaterialTheme.typography.displaySmall.copy(fontSize = countSp.sp),
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
                                     )

@@ -18,8 +18,6 @@ import com.muslimhub.app.ui.icons.AppIcons
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,7 +26,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -48,9 +45,12 @@ import com.muslimhub.app.data.model.UserSettings
 import com.muslimhub.app.service.AdhanPlaybackService
 import com.muslimhub.app.ui.azkar.AzkarDetailScreen
 import com.muslimhub.app.ui.azkar.AzkarListScreen
+import com.muslimhub.app.ui.components.AccessibleNavTab
+import com.muslimhub.app.ui.components.MuslimHubBottomBar
 import com.muslimhub.app.ui.hadith.HadithDetailScreen
 import com.muslimhub.app.ui.hadith.HadithListScreen
 import com.muslimhub.app.ui.home.HomeScreen
+import com.muslimhub.app.ui.library.IslamicLibraryScreen
 import com.muslimhub.app.ui.qiblah.QiblahScreen
 import com.muslimhub.app.ui.settings.AdhanLibraryScreen
 import com.muslimhub.app.ui.settings.CityPickerScreen
@@ -70,17 +70,12 @@ object Routes {
     const val SETTINGS_PATTERN = "settings?focusAdhan={focusAdhan}"
     const val ADHAN_LIBRARY = "adhan_library"
     const val CITY_PICKER = "city_picker"
+    const val ISLAMIC_LIBRARY = "islamic_library"
 
     fun azkarDetail(categoryId: Int) = "azkar/$categoryId"
     fun hadithDetail(hadithId: String) = "hadith/$hadithId"
     fun adhanSettings() = "settings?focusAdhan=true"
 }
-
-private data class NavTab(
-    val route: String,
-    val icon: ImageVector,
-    val label: String
-)
 
 @Composable
 fun MuslimHubApp(
@@ -112,52 +107,39 @@ fun MuslimHubApp(
     }
 
     val navTabs = listOf(
-        NavTab(Routes.HOME, AppIcons.AccessTime, strings.navPrayer),
-        NavTab(Routes.AZKAR, AppIcons.AutoStories, strings.navAzkhar),
-        NavTab(Routes.HADITH, AppIcons.MenuBook, strings.navHadith),
-        NavTab(Routes.QIBLAH, AppIcons.Explore, strings.navQiblah),
-        NavTab(Routes.TASBIH, AppIcons.TouchApp, strings.navTasbih)
+        AccessibleNavTab(Routes.HOME, AppIcons.AccessTime, strings.navPrayer),
+        AccessibleNavTab(Routes.AZKAR, AppIcons.AutoStories, strings.navAzkhar),
+        AccessibleNavTab(Routes.HADITH, AppIcons.MenuBook, strings.navHadith),
+        AccessibleNavTab(Routes.QIBLAH, AppIcons.Explore, strings.navQiblah),
+        AccessibleNavTab(Routes.TASBIH, AppIcons.TouchApp, strings.navTasbih)
     )
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDest = navBackStackEntry?.destination
     val topLevelRoutes = setOf(Routes.HOME, Routes.AZKAR, Routes.HADITH, Routes.QIBLAH, Routes.TASBIH)
     val showBottomBar = currentDest?.route in topLevelRoutes
+    val selectedRoute = navTabs.firstOrNull { tab ->
+        currentDest?.hierarchy?.any { it.route == tab.route } == true
+    }?.route
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 4.dp
-                ) {
-                    navTabs.forEach { tab ->
-                        val selected = currentDest?.hierarchy?.any { it.route == tab.route } == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                navController.navigate(tab.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = {
-                                Text(
-                                    text = tab.label,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis,
-                                    style = MaterialTheme.typography.labelSmall
-                                )
+                MuslimHubBottomBar(
+                    tabs = navTabs,
+                    selectedRoute = selectedRoute,
+                    settings = settings,
+                    onSelectTab = { route ->
+                        navController.navigate(route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
                             }
-                        )
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
-                }
+                )
             }
         }
     ) { innerPadding ->
@@ -194,7 +176,7 @@ fun MuslimHubApp(
                                 text = "${strings.adhanPlayingBanner}${if (prayerTitle.isNotBlank()) " — $prayerTitle" else ""}",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
@@ -228,7 +210,8 @@ fun MuslimHubApp(
                             onOpenAzkarCategory = { id -> navController.navigate(Routes.azkarDetail(id)) },
                             onOpenHadithDetail = { id -> navController.navigate(Routes.hadithDetail(id)) },
                             onOpenQiblah = { navController.navigate(Routes.QIBLAH) },
-                            onOpenTasbih = { navController.navigate(Routes.TASBIH) }
+                            onOpenTasbih = { navController.navigate(Routes.TASBIH) },
+                            onOpenIslamicLibrary = { navController.navigate(Routes.ISLAMIC_LIBRARY) }
                         )
                     }
                     composable(Routes.AZKAR) {
@@ -265,7 +248,15 @@ fun MuslimHubApp(
                         HadithListScreen(
                             container = container,
                             settings = settings,
-                            onOpenHadith = { id -> navController.navigate(Routes.hadithDetail(id)) }
+                            onOpenHadith = { id -> navController.navigate(Routes.hadithDetail(id)) },
+                            onOpenIslamicLibrary = { navController.navigate(Routes.ISLAMIC_LIBRARY) }
+                        )
+                    }
+                    composable(Routes.ISLAMIC_LIBRARY) {
+                        IslamicLibraryScreen(
+                            container = container,
+                            settings = settings,
+                            onBack = { navController.popBackStack() }
                         )
                     }
                     composable(

@@ -50,7 +50,22 @@ class HadithViewModel(private val container: AppContainer) : ViewModel() {
     private val _onlinePage = MutableStateFlow(1)
     private val _onlineLastPage = MutableStateFlow(1)
     val canLoadMoreOnline: Boolean
-        get() = _onlinePage.value < _onlineLastPage.value
+        get() = !_isShowingCachedOffline.value && _onlinePage.value < _onlineLastPage.value
+
+    private val _cachedCategoryCount = MutableStateFlow(0)
+    val cachedCategoryCount: StateFlow<Int> = _cachedCategoryCount.asStateFlow()
+
+    private val _isDownloadingCategory = MutableStateFlow(false)
+    val isDownloadingCategory: StateFlow<Boolean> = _isDownloadingCategory.asStateFlow()
+
+    private val _downloadProgress = MutableStateFlow(0 to 0)
+    val downloadProgress: StateFlow<Pair<Int, Int>> = _downloadProgress.asStateFlow()
+
+    private val _isShowingCachedOffline = MutableStateFlow(false)
+    val isShowingCachedOffline: StateFlow<Boolean> = _isShowingCachedOffline.asStateFlow()
+
+    private val _cacheError = MutableStateFlow(false)
+    val cacheError: StateFlow<Boolean> = _cacheError.asStateFlow()
 
     val bookmarkIds: StateFlow<Set<String>> = container.hadithRepository.bookmarkIdsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
@@ -102,26 +117,80 @@ class HadithViewModel(private val container: AppContainer) : ViewModel() {
         )
     }
 
+    fun activeOnlineCategoryId(): String =
+        _selectedCategoryId.value.let { if (it == "ALL") "5" else it }
+
+    fun refreshCategoryCacheStatus(language: AppLanguage) {
+        viewModelScope.launch {
+            val cat = activeOnlineCategoryId()
+            _cachedCategoryCount.value = container.hadithRepository.cachedCategoryCount(cat, language.code)
+        }
+    }
+
     fun loadOnline(language: AppLanguage, reset: Boolean) {
         viewModelScope.launch {
             _onlineLoading.value = true
             _onlineError.value = false
+            _cacheError.value = false
             val targetPage = if (reset) 1 else _onlinePage.value + 1
             val q = _searchQuery.value.trim()
+            val cat = activeOnlineCategoryId()
+            _cachedCategoryCount.value = container.hadithRepository.cachedCategoryCount(cat, language.code)
             val result = if (q.isNotEmpty()) {
                 container.hadithRepository.searchOnline(q, language.code, targetPage)
             } else {
-                val cat = _selectedCategoryId.value.let { if (it == "ALL") "5" else it }
                 container.hadithRepository.fetchOnlineCategory(cat, language.code, targetPage)
             }
             result.onSuccess { (items, lastPage) ->
+                _isShowingCachedOffline.value = false
                 _onlineEntries.value = if (reset) items else (_onlineEntries.value + items).distinctBy { it.id }
                 _onlinePage.value = targetPage
                 _onlineLastPage.value = lastPage
             }.onFailure {
-                _onlineError.value = true
+                if (q.isEmpty() && reset) {
+                    val cached = container.hadithRepository.getCachedCategoryEntries(cat, language.code)
+                    if (cached.isNotEmpty()) {
+                        _onlineEntries.value = cached
+                        _isShowingCachedOffline.value = true
+                        _onlineError.value = false
+                        _onlinePage.value = 1
+                        _onlineLastPage.value = 1
+                    } else {
+                        _isShowingCachedOffline.value = false
+                        _onlineError.value = true
+                    }
+                } else {
+                    _onlineError.value = true
+                }
             }
             _onlineLoading.value = false
+        }
+    }
+
+    fun downloadCurrentCategoryForOffline(language: AppLanguage) {
+        if (_isDownloadingCategory.value) return
+        viewModelScope.launch {
+            val cat = activeOnlineCategoryId()
+            _isDownloadingCategory.value = true
+            _cacheError.value = false
+            _downloadProgress.value = 0 to 3
+            val result = container.hadithRepository.downloadCategoryForOffline(
+                categoryId = cat,
+                languageCode = language.code,
+                maxPages = 3
+            ) { current, total ->
+                _downloadProgress.value = current to total
+            }
+            result.onSuccess { count ->
+                _cachedCategoryCount.value = count
+                if (_onlineEntries.value.isEmpty()) {
+                    _onlineEntries.value = container.hadithRepository.getCachedCategoryEntries(cat, language.code)
+                    _onlineError.value = false
+                }
+            }.onFailure {
+                _cacheError.value = true
+            }
+            _isDownloadingCategory.value = false
         }
     }
 

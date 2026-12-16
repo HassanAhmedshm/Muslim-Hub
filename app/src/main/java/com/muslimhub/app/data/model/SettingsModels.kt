@@ -1,6 +1,51 @@
 package com.muslimhub.app.data.model
 
 import kotlinx.serialization.Serializable
+import kotlin.math.roundToInt
+
+object FontBounds {
+    const val MIN_ARABIC_FONT_SP = 16
+    const val MAX_ARABIC_FONT_SP = 72
+    const val MIN_QURAN_FONT_SP = 18
+    const val MAX_QURAN_FONT_SP = 88
+    const val MIN_UI_FONT_SCALE = 0.85f
+    const val MAX_UI_FONT_SCALE = 2.0f
+
+    fun uiFontScalePercent(scale: Float): Int =
+        (scale.coerceIn(MIN_UI_FONT_SCALE, MAX_UI_FONT_SCALE) * 100f).roundToInt()
+
+    fun stepArabicFontSize(current: Int, increase: Boolean): Int {
+        val clamped = current.coerceIn(MIN_ARABIC_FONT_SP, MAX_ARABIC_FONT_SP)
+        val next = if (increase) {
+            if (clamped >= 40) clamped + 4 else clamped + 2
+        } else {
+            if (clamped > 40) clamped - 4 else clamped - 2
+        }
+        return next.coerceIn(MIN_ARABIC_FONT_SP, MAX_ARABIC_FONT_SP)
+    }
+
+    fun stepQuranFontSize(current: Int, increase: Boolean): Int {
+        val clamped = current.coerceIn(MIN_QURAN_FONT_SP, MAX_QURAN_FONT_SP)
+        val next = if (increase) clamped + 4 else clamped - 4
+        return next.coerceIn(MIN_QURAN_FONT_SP, MAX_QURAN_FONT_SP)
+    }
+
+    fun stepUiFontScale(current: Float, increase: Boolean): Float {
+        val pct = uiFontScalePercent(current)
+        val nextPct = if (increase) {
+            (((pct / 10) + 1) * 10).coerceAtMost(200)
+        } else {
+            if (pct <= 90) {
+                85
+            } else if (pct % 10 == 0) {
+                (pct - 10).coerceAtLeast(85)
+            } else {
+                ((pct / 10) * 10).coerceAtLeast(85)
+            }
+        }
+        return (nextPct / 100f).coerceIn(MIN_UI_FONT_SCALE, MAX_UI_FONT_SCALE)
+    }
+}
 
 enum class AppLanguage(val code: String) {
     ENGLISH("en"),

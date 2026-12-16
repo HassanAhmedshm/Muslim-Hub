@@ -93,7 +93,8 @@ fun HomeScreen(
     onOpenAzkarCategory: (Int) -> Unit,
     onOpenHadithDetail: (String) -> Unit,
     onOpenQiblah: () -> Unit,
-    onOpenTasbih: () -> Unit
+    onOpenTasbih: () -> Unit,
+    onOpenIslamicLibrary: () -> Unit = {}
 ) {
     val vm: HomeViewModel = viewModel(factory = HomeViewModel.Factory(container))
     val selectedDate by vm.selectedDate.collectAsStateWithLifecycle()
@@ -652,6 +653,17 @@ fun HomeScreen(
                     Icon(AppIcons.TouchApp, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(strings.openTasbih)
+                }
+                OutlinedButton(
+                    onClick = onOpenIslamicLibrary,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .heightIn(min = 48.dp)
+                ) {
+                    Icon(AppIcons.AutoStories, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(strings.openIslamicLibraryTitle)
                 }
             }
 

@@ -2,10 +2,15 @@ package com.muslimhub.app
 
 import android.hardware.SensorManager
 import android.view.Surface
+import androidx.compose.ui.unit.sp
 import com.muslimhub.app.alarm.DhikrReminderWorker
 import com.muslimhub.app.core.quran.AzkarTextSegment
 import com.muslimhub.app.core.quran.TajweedRenderer
+import com.muslimhub.app.core.theme.buildMuslimHubTypography
+import com.muslimhub.app.data.model.FontBounds
 import com.muslimhub.app.data.repository.AzkarRepository
+import com.muslimhub.app.ui.components.BottomBarLayoutMode
+import com.muslimhub.app.ui.components.BottomBarLayoutPolicy
 import com.muslimhub.app.ui.qiblah.CompassSensorManager
 import com.muslimhub.app.ui.tasbih.TasbihViewModel
 import org.junit.Assert.assertEquals
@@ -100,5 +105,92 @@ class TajweedAndAccessibilityMathTest {
             assertNotEquals(current, next)
             current = next
         }
+    }
+
+    @Test
+    fun fontBoundsClampingAndSteppingWorkAcrossExpandedRanges() {
+        assertEquals(16, FontBounds.stepArabicFontSize(16, increase = false))
+        assertEquals(38, FontBounds.stepArabicFontSize(40, increase = false))
+        assertEquals(44, FontBounds.stepArabicFontSize(40, increase = true))
+        assertEquals(40, FontBounds.stepArabicFontSize(44, increase = false))
+        assertEquals(72, FontBounds.stepArabicFontSize(70, increase = true))
+        assertEquals(72, FontBounds.stepArabicFontSize(72, increase = true))
+
+        assertEquals(18, FontBounds.stepQuranFontSize(18, increase = false))
+        assertEquals(88, FontBounds.stepQuranFontSize(84, increase = true))
+        assertEquals(88, FontBounds.stepQuranFontSize(88, increase = true))
+
+        assertEquals(85, FontBounds.uiFontScalePercent(0.5f))
+        assertEquals(145, FontBounds.uiFontScalePercent(1.45f))
+        assertEquals(200, FontBounds.uiFontScalePercent(2.5f))
+
+        // Stepping from legacy 1.45f migrates cleanly to 1.50f up or 1.40f down
+        assertEquals(150, FontBounds.uiFontScalePercent(FontBounds.stepUiFontScale(1.45f, increase = true)))
+        assertEquals(140, FontBounds.uiFontScalePercent(FontBounds.stepUiFontScale(1.45f, increase = false)))
+        assertEquals(100, FontBounds.uiFontScalePercent(FontBounds.stepUiFontScale(0.90f, increase = true)))
+        assertEquals(85, FontBounds.uiFontScalePercent(FontBounds.stepUiFontScale(0.90f, increase = false)))
+        assertEquals(200, FontBounds.uiFontScalePercent(FontBounds.stepUiFontScale(1.90f, increase = true)))
+        assertEquals(200, FontBounds.uiFontScalePercent(FontBounds.stepUiFontScale(2.00f, increase = true)))
+    }
+
+    @Test
+    fun typographyScalesUpTo200PercentAndClampsAbove() {
+        val doubleType = buildMuslimHubTypography(scale = 2.0f)
+        assertEquals(32.sp, doubleType.bodyLarge.fontSize)
+        assertEquals(22.sp, doubleType.labelSmall.fontSize)
+
+        val overMaxType = buildMuslimHubTypography(scale = 2.6f)
+        assertEquals(32.sp, overMaxType.bodyLarge.fontSize)
+    }
+
+    @Test
+    fun bottomBarPolicyAdaptsForPhoneLargeFontsAndTablets() {
+        // Normal phone (390dp) at 100% fits in a single row
+        val phoneNormal = BottomBarLayoutPolicy.resolve(
+            screenWidthDp = 390,
+            uiFontScale = 1.0f,
+            systemFontScale = 1.0f
+        )
+        assertEquals(BottomBarLayoutMode.SINGLE_ROW, phoneNormal.mode)
+
+        // Phone (390dp) at 170% app font wraps cleanly to two rows
+        val phoneLargeApp = BottomBarLayoutPolicy.resolve(
+            screenWidthDp = 390,
+            uiFontScale = 1.7f,
+            systemFontScale = 1.0f
+        )
+        assertNotEquals(BottomBarLayoutMode.SINGLE_ROW, phoneLargeApp.mode)
+
+        // Phone (390dp) at 100% app font + 150% system font also wraps to two rows
+        val phoneLargeSystem = BottomBarLayoutPolicy.resolve(
+            screenWidthDp = 390,
+            uiFontScale = 1.0f,
+            systemFontScale = 1.5f
+        )
+        assertNotEquals(BottomBarLayoutMode.SINGLE_ROW, phoneLargeSystem.mode)
+
+        // Tablet (800dp) at 100% and 200% keeps single row with larger metrics
+        val tabletNormal = BottomBarLayoutPolicy.resolve(
+            screenWidthDp = 800,
+            uiFontScale = 1.0f,
+            systemFontScale = 1.0f
+        )
+        val tabletMax = BottomBarLayoutPolicy.resolve(
+            screenWidthDp = 800,
+            uiFontScale = 2.0f,
+            systemFontScale = 1.0f
+        )
+        assertEquals(BottomBarLayoutMode.SINGLE_ROW, tabletNormal.mode)
+        assertEquals(BottomBarLayoutMode.SINGLE_ROW, tabletMax.mode)
+        assertTrue(tabletMax.labelFontSp > tabletNormal.labelFontSp)
+        assertTrue(tabletMax.iconSizeDp > tabletNormal.iconSizeDp)
+
+        // Narrow tablet (600dp) at extreme combined app+system scale switches to two rows cleanly
+        val narrowTabletExtreme = BottomBarLayoutPolicy.resolve(
+            screenWidthDp = 600,
+            uiFontScale = 2.0f,
+            systemFontScale = 1.5f
+        )
+        assertNotEquals(BottomBarLayoutMode.SINGLE_ROW, narrowTabletExtreme.mode)
     }
 }

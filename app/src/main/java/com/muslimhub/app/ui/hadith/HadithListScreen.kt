@@ -26,9 +26,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import com.muslimhub.app.ui.icons.AppIcons
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -50,6 +53,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -68,7 +73,8 @@ import com.muslimhub.app.ui.components.adaptiveHorizontalMarginDp
 fun HadithListScreen(
     container: AppContainer,
     settings: UserSettings,
-    onOpenHadith: (String) -> Unit
+    onOpenHadith: (String) -> Unit,
+    onOpenIslamicLibrary: () -> Unit = {}
 ) {
     val vm: HadithViewModel = viewModel(factory = HadithViewModel.Factory(container))
     val categories by vm.categories.collectAsStateWithLifecycle()
@@ -78,6 +84,10 @@ fun HadithListScreen(
     val onlineEntries by vm.onlineEntries.collectAsStateWithLifecycle()
     val onlineLoading by vm.onlineLoading.collectAsStateWithLifecycle()
     val onlineError by vm.onlineError.collectAsStateWithLifecycle()
+    val cachedCategoryCount by vm.cachedCategoryCount.collectAsStateWithLifecycle()
+    val isDownloadingCategory by vm.isDownloadingCategory.collectAsStateWithLifecycle()
+    val downloadProgress by vm.downloadProgress.collectAsStateWithLifecycle()
+    val isShowingCachedOffline by vm.isShowingCachedOffline.collectAsStateWithLifecycle()
     val bookmarkIds by vm.bookmarkIds.collectAsStateWithLifecycle()
     val bookmarkedOnlineMap by vm.bookmarkedOnlineMap.collectAsStateWithLifecycle()
 
@@ -105,6 +115,53 @@ fun HadithListScreen(
                     text = strings.hadithLibraryTitle,
                     style = MaterialTheme.typography.headlineMedium
                 )
+                Spacer(Modifier.height(10.dp))
+
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable(onClick = onOpenIslamicLibrary)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = AppIcons.AutoStories,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = strings.openIslamicLibraryTitle,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = strings.openIslamicLibrarySubtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
                 Spacer(Modifier.height(10.dp))
 
                 OutlinedTextField(
@@ -137,26 +194,43 @@ fun HadithListScreen(
 
                 Spacer(Modifier.height(10.dp))
 
-                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                    val tabs = listOf(
-                        HadithSourceTab.OFFLINE to strings.offlineTab,
-                        HadithSourceTab.ONLINE to strings.onlineTab,
-                        HadithSourceTab.BOOKMARKS to strings.bookmarksTab
-                    )
-                    tabs.forEachIndexed { idx, (tab, label) ->
-                        SegmentedButton(
-                            selected = sourceTab == tab,
-                            onClick = { vm.selectTab(tab, lang) },
-                            shape = SegmentedButtonDefaults.itemShape(index = idx, count = tabs.size),
-                            label = {
-                                Text(
-                                    text = label,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            }
-                        )
+                val tabs = listOf(
+                    HadithSourceTab.OFFLINE to strings.offlineTab,
+                    HadithSourceTab.ONLINE to strings.onlineTab,
+                    HadithSourceTab.BOOKMARKS to strings.bookmarksTab
+                )
+                val screenWidthDp = LocalConfiguration.current.screenWidthDp
+                val effectiveScale = settings.uiFontScale * LocalDensity.current.fontScale
+                if (screenWidthDp < 520 && effectiveScale >= 1.35f) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        tabs.forEach { (tab, label) ->
+                            FilterChip(
+                                selected = sourceTab == tab,
+                                onClick = { vm.selectTab(tab, lang) },
+                                label = { Text(label) }
+                            )
+                        }
+                    }
+                } else {
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        tabs.forEachIndexed { idx, (tab, label) ->
+                            SegmentedButton(
+                                selected = sourceTab == tab,
+                                onClick = { vm.selectTab(tab, lang) },
+                                shape = SegmentedButtonDefaults.itemShape(index = idx, count = tabs.size),
+                                label = {
+                                    Text(
+                                        text = label,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        style = MaterialTheme.typography.labelMedium
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
             }
@@ -223,6 +297,68 @@ fun HadithListScreen(
             }
 
             HadithSourceTab.ONLINE -> {
+                if (query.isBlank()) {
+                    item {
+                        ResponsiveScreenContainer {
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                itemVerticalAlignment = Alignment.CenterVertically
+                            ) {
+                                AssistChip(
+                                    onClick = { vm.downloadCurrentCategoryForOffline(lang) },
+                                    enabled = !isDownloadingCategory,
+                                    leadingIcon = {
+                                        if (isDownloadingCategory) {
+                                            CircularProgressIndicator(
+                                                modifier = Modifier.size(16.dp),
+                                                strokeWidth = 2.dp
+                                            )
+                                        } else if (cachedCategoryCount > 0) {
+                                            Icon(
+                                                imageVector = Icons.Default.Check,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(18.dp),
+                                                tint = MaterialTheme.colorScheme.primary
+                                            )
+                                        } else {
+                                            Icon(
+                                                imageVector = AppIcons.Cloud,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    },
+                                    label = {
+                                        val label = when {
+                                            isDownloadingCategory -> strings.savingOfflineFormat(
+                                                downloadProgress.first.coerceAtLeast(1),
+                                                downloadProgress.second.coerceAtLeast(1)
+                                            )
+                                            cachedCategoryCount > 0 -> strings.savedOfflineFormat(cachedCategoryCount)
+                                            else -> strings.saveCategoryOffline
+                                        }
+                                        Text(label)
+                                    }
+                                )
+                                if (isShowingCachedOffline) {
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = MaterialTheme.colorScheme.secondaryContainer
+                                    ) {
+                                        Text(
+                                            text = strings.offlineCachedBanner,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 if (onlineError && onlineEntries.isEmpty()) {
                     item {
                         ResponsiveScreenContainer {
@@ -309,6 +445,20 @@ fun HadithListScreen(
                         }
                     }
                 }
+            }
+        }
+
+        // Unobtrusive source attribution footer
+        item {
+            ResponsiveScreenContainer {
+                Text(
+                    text = strings.hadeethEncAttribution,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 6.dp, bottom = 12.dp)
+                )
             }
         }
     }

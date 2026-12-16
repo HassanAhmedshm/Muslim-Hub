@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
 private val Context.hadithDataStore: DataStore<Preferences> by preferencesDataStore(name = "muslim_hub_hadiths")
@@ -28,6 +29,21 @@ class HadithRepository(
 ) {
 
     private val json = Json { ignoreUnknownKeys = true }
+
+    private val cacheRootDir: File
+        get() = File(context.filesDir, "hadeethenc_cache")
+
+    private val itemsCacheDir: File
+        get() = File(cacheRootDir, "items")
+
+    private fun sanitizeKey(raw: String): String =
+        raw.replace(Regex("[^A-Za-z0-9_-]"), "_")
+
+    private fun categoryCacheFile(categoryId: String, languageCode: String): File =
+        File(cacheRootDir, "cat_${sanitizeKey(categoryId)}_${sanitizeKey(languageCode)}.json")
+
+    private fun itemCacheFile(id: String): File =
+        File(itemsCacheDir, "${sanitizeKey(id)}.json")
 
     @Volatile
     private var cachedDb: HadithDatabase? = null
@@ -72,15 +88,104 @@ class HadithRepository(
 
         onlineDetailCache[id]?.let { return Result.success(it) }
 
+        val diskCached = readCachedItemDetail(id)
+        if (diskCached != null) {
+            onlineDetailCache[id] = diskCached
+            return Result.success(diskCached)
+        }
+
         val bookmarkedCached = bookmarkedOnlineItemsFlow.first()[id]
         if (bookmarkedCached != null) {
             onlineDetailCache[id] = bookmarkedCached
+            writeCachedItemDetail(bookmarkedCached)
             return Result.success(bookmarkedCached)
         }
 
         val fetched = apiClient.fetchBilingualDetail(id, categoryIdFallback)
-        fetched.getOrNull()?.let { onlineDetailCache[id] = it }
+        fetched.getOrNull()?.let {
+            onlineDetailCache[id] = it
+            writeCachedItemDetail(it)
+        }
         return fetched
+    }
+
+    private suspend fun readCachedItemDetail(id: String): HadithItem? = withContext(Dispatchers.IO) {
+        val file = itemCacheFile(id)
+        if (!file.exists()) return@withContext null
+        runCatching { json.decodeFromString<HadithItem>(file.readText()) }.getOrNull()
+    }
+
+    private suspend fun writeCachedItemDetail(item: HadithItem) = withContext(Dispatchers.IO) {
+        runCatching {
+            itemsCacheDir.mkdirs()
+            itemCacheFile(item.id).writeText(json.encodeToString(item))
+        }
+    }
+
+    suspend fun isCategoryCached(categoryId: String, languageCode: String): Boolean =
+        withContext(Dispatchers.IO) {
+            val file = categoryCacheFile(categoryId, languageCode)
+            file.exists() && file.length() > 2L
+        }
+
+    suspend fun cachedCategoryCount(categoryId: String, languageCode: String): Int =
+        getCachedCategoryEntries(categoryId, languageCode).size
+
+    suspend fun getCachedCategoryEntries(
+        categoryId: String,
+        languageCode: String
+    ): List<HadeethEncListEntry> = withContext(Dispatchers.IO) {
+        val file = categoryCacheFile(categoryId, languageCode)
+        if (!file.exists()) return@withContext emptyList()
+        runCatching {
+            json.decodeFromString<List<HadeethEncListEntry>>(file.readText())
+        }.getOrDefault(emptyList())
+    }
+
+    suspend fun downloadCategoryForOffline(
+        categoryId: String,
+        languageCode: String,
+        maxPages: Int = 3,
+        onProgress: (Int, Int) -> Unit = { _, _ -> }
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val collected = LinkedHashMap<String, HadeethEncListEntry>()
+            var page = 1
+            var targetPages = maxPages.coerceAtLeast(1)
+            while (page <= targetPages) {
+                val (entries, lastPage) = apiClient.listByCategory(
+                    categoryId = categoryId,
+                    languageCode = languageCode,
+                    page = page,
+                    perPage = 20
+                ).getOrThrow()
+                if (page == 1) {
+                    targetPages = minOf(maxPages.coerceAtLeast(1), lastPage.coerceAtLeast(1))
+                }
+                entries.forEach { collected[it.id] = it }
+                onProgress(page, targetPages)
+                if (entries.isEmpty() || page >= lastPage) break
+                page++
+            }
+            val list = collected.values.toList()
+            cacheRootDir.mkdirs()
+            categoryCacheFile(categoryId, languageCode).writeText(json.encodeToString(list))
+            list.size
+        }
+    }
+
+    suspend fun offlineHadithCacheBytes(): Long = withContext(Dispatchers.IO) {
+        fun dirSize(file: File): Long {
+            if (!file.exists()) return 0L
+            if (file.isFile) return file.length()
+            return file.listFiles()?.sumOf { dirSize(it) } ?: 0L
+        }
+        dirSize(cacheRootDir)
+    }
+
+    suspend fun clearOfflineHadithCache() = withContext(Dispatchers.IO) {
+        onlineDetailCache.clear()
+        runCatching { cacheRootDir.deleteRecursively() }
     }
 
     suspend fun fetchOnlineCategory(

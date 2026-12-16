@@ -161,10 +161,11 @@ fun AzkarDetailScreen(
                 item {
                     ResponsiveScreenContainer {
                         Column {
-                            Row(
+                            FlowRow(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                itemVerticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
                                     text = strings.progressFormat(completedCount, itemsList.size),

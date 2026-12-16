@@ -17,6 +17,7 @@ import com.muslimhub.app.data.model.CalcMethodOption
 import com.muslimhub.app.data.model.CityLocation
 import com.muslimhub.app.data.model.ControlStyle
 import com.muslimhub.app.data.model.DhikrFrequency
+import com.muslimhub.app.data.model.FontBounds
 import com.muslimhub.app.data.model.HighLatitudeOption
 import com.muslimhub.app.data.model.MadhabOption
 import com.muslimhub.app.data.model.PrayerType
@@ -37,15 +38,24 @@ class UserPreferencesRepository(private val context: Context) {
         UserSettings(
             language = AppLanguage.fromCode(prefs[KEY_LANGUAGE]),
             themeMode = ThemeMode.fromKey(prefs[KEY_THEME_MODE]),
-            arabicFontSizeSp = (prefs[KEY_ARABIC_FONT_SIZE] ?: 22).coerceIn(16, 48),
+            arabicFontSizeSp = (prefs[KEY_ARABIC_FONT_SIZE] ?: 22).coerceIn(
+                FontBounds.MIN_ARABIC_FONT_SP,
+                FontBounds.MAX_ARABIC_FONT_SP
+            ),
             arabicFontBold = prefs[KEY_ARABIC_FONT_BOLD] ?: false,
             arabicFontType = ArabicFontType.fromKey(prefs[KEY_ARABIC_FONT_TYPE]),
-            uiFontScale = (prefs[KEY_UI_FONT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.45f),
+            uiFontScale = (prefs[KEY_UI_FONT_SCALE] ?: 1.0f).coerceIn(
+                FontBounds.MIN_UI_FONT_SCALE,
+                FontBounds.MAX_UI_FONT_SCALE
+            ),
             uiFontBold = prefs[KEY_UI_FONT_BOLD] ?: false,
             controlStyle = ControlStyle.fromKey(prefs[KEY_CONTROL_STYLE]),
             useCustomQuranSettingsInAzkar = prefs[KEY_QURAN_CUSTOM_ENABLED] ?: true,
             quranFontType = QuranFontType.fromKey(prefs[KEY_QURAN_FONT_TYPE]),
-            quranFontSizeSp = (prefs[KEY_QURAN_FONT_SIZE] ?: 28).coerceIn(18, 64),
+            quranFontSizeSp = (prefs[KEY_QURAN_FONT_SIZE] ?: 28).coerceIn(
+                FontBounds.MIN_QURAN_FONT_SP,
+                FontBounds.MAX_QURAN_FONT_SP
+            ),
             quranFontBold = prefs[KEY_QURAN_FONT_BOLD] ?: false,
             quranTajweedColored = prefs[KEY_QURAN_TAJWEED_COLORED] ?: true,
             lightQuranCardsInDarkMode = prefs[KEY_QURAN_LIGHT_IN_DARK] ?: false,
@@ -91,15 +101,24 @@ class UserPreferencesRepository(private val context: Context) {
         return UserSettings(
             language = AppLanguage.fromCode(syncPrefs.getString(KEY_LANGUAGE.name, AppLanguage.ARABIC.code)),
             themeMode = ThemeMode.fromKey(syncPrefs.getString(KEY_THEME_MODE.name, ThemeMode.LIGHT.key)),
-            arabicFontSizeSp = syncPrefs.getInt(KEY_ARABIC_FONT_SIZE.name, 22).coerceIn(16, 48),
+            arabicFontSizeSp = syncPrefs.getInt(KEY_ARABIC_FONT_SIZE.name, 22).coerceIn(
+                FontBounds.MIN_ARABIC_FONT_SP,
+                FontBounds.MAX_ARABIC_FONT_SP
+            ),
             arabicFontBold = syncPrefs.getBoolean(KEY_ARABIC_FONT_BOLD.name, false),
             arabicFontType = ArabicFontType.fromKey(syncPrefs.getString(KEY_ARABIC_FONT_TYPE.name, ArabicFontType.AMIRI.key)),
-            uiFontScale = syncPrefs.getFloat(KEY_UI_FONT_SCALE.name, 1.0f).coerceIn(0.85f, 1.45f),
+            uiFontScale = syncPrefs.getFloat(KEY_UI_FONT_SCALE.name, 1.0f).coerceIn(
+                FontBounds.MIN_UI_FONT_SCALE,
+                FontBounds.MAX_UI_FONT_SCALE
+            ),
             uiFontBold = syncPrefs.getBoolean(KEY_UI_FONT_BOLD.name, false),
             controlStyle = ControlStyle.fromKey(syncPrefs.getString(KEY_CONTROL_STYLE.name, ControlStyle.WORDS.key)),
             useCustomQuranSettingsInAzkar = syncPrefs.getBoolean(KEY_QURAN_CUSTOM_ENABLED.name, true),
             quranFontType = QuranFontType.fromKey(syncPrefs.getString(KEY_QURAN_FONT_TYPE.name, QuranFontType.UTHMANIC_HAFS.key)),
-            quranFontSizeSp = syncPrefs.getInt(KEY_QURAN_FONT_SIZE.name, 28).coerceIn(18, 64),
+            quranFontSizeSp = syncPrefs.getInt(KEY_QURAN_FONT_SIZE.name, 28).coerceIn(
+                FontBounds.MIN_QURAN_FONT_SP,
+                FontBounds.MAX_QURAN_FONT_SP
+            ),
             quranFontBold = syncPrefs.getBoolean(KEY_QURAN_FONT_BOLD.name, false),
             quranTajweedColored = syncPrefs.getBoolean(KEY_QURAN_TAJWEED_COLORED.name, true),
             lightQuranCardsInDarkMode = syncPrefs.getBoolean(KEY_QURAN_LIGHT_IN_DARK.name, false),
@@ -156,7 +175,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     suspend fun setArabicFontSizeSp(sizeSp: Int) {
-        val clamped = sizeSp.coerceIn(16, 48)
+        val clamped = sizeSp.coerceIn(FontBounds.MIN_ARABIC_FONT_SP, FontBounds.MAX_ARABIC_FONT_SP)
         syncPrefs.edit().putInt(KEY_ARABIC_FONT_SIZE.name, clamped).apply()
         context.dataStore.edit { it[KEY_ARABIC_FONT_SIZE] = clamped }
     }
@@ -172,7 +191,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     suspend fun setUiFontScale(scale: Float) {
-        val clamped = scale.coerceIn(0.85f, 1.45f)
+        val clamped = scale.coerceIn(FontBounds.MIN_UI_FONT_SCALE, FontBounds.MAX_UI_FONT_SCALE)
         syncPrefs.edit().putFloat(KEY_UI_FONT_SCALE.name, clamped).apply()
         context.dataStore.edit { it[KEY_UI_FONT_SCALE] = clamped }
     }
@@ -198,7 +217,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     suspend fun setQuranFontSizeSp(sizeSp: Int) {
-        val clamped = sizeSp.coerceIn(18, 64)
+        val clamped = sizeSp.coerceIn(FontBounds.MIN_QURAN_FONT_SP, FontBounds.MAX_QURAN_FONT_SP)
         syncPrefs.edit().putInt(KEY_QURAN_FONT_SIZE.name, clamped).apply()
         context.dataStore.edit { it[KEY_QURAN_FONT_SIZE] = clamped }
     }

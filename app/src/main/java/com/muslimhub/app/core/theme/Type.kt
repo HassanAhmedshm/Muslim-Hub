@@ -8,6 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.muslimhub.app.R
 import com.muslimhub.app.data.model.ArabicFontType
+import com.muslimhub.app.data.model.FontBounds
 import com.muslimhub.app.data.model.QuranFontType
 
 val AmiriFontFamily = FontFamily(
@@ -65,7 +66,7 @@ fun buildMuslimHubTypography(
     scale: Float = 1.0f,
     boldText: Boolean = false
 ): Typography {
-    val s = scale.coerceIn(0.85f, 1.45f)
+    val s = scale.coerceIn(FontBounds.MIN_UI_FONT_SCALE, FontBounds.MAX_UI_FONT_SCALE)
     fun w(defaultWeight: FontWeight): FontWeight =
         if (boldText) FontWeight.Bold else defaultWeight
 
