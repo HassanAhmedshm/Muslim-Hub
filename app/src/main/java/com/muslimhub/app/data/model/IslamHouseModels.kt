@@ -48,11 +48,26 @@ data class IslamHouseItem(
         .distinct()
         .joinToString(", ")
 
+    fun translatorNames(): String = preparedBy
+        .filter { it.kind.equals("translator", ignoreCase = true) }
+        .mapNotNull { it.title?.trim()?.takeIf(String::isNotEmpty) }
+        .distinct()
+        .joinToString(", ")
+
     fun publisherNames(): String = preparedBy
         .filter { it.kind.equals("publisher", ignoreCase = true) }
         .mapNotNull { it.title?.trim()?.takeIf(String::isNotEmpty) }
         .distinct()
         .joinToString(", ")
+
+    fun webPageUrl(langCode: String): String {
+        val safeLang = if (langCode.equals("ar", ignoreCase = true)) "ar" else "en"
+        val safeType = when (type.lowercase()) {
+            "books", "articles", "audios", "fatwa", "videos" -> type.lowercase()
+            else -> "books"
+        }
+        return "https://islamhouse.com/$safeLang/$safeType/$id/"
+    }
 
     fun effectiveDescription(): String? =
         fullDescription?.trim()?.takeIf(String::isNotEmpty)

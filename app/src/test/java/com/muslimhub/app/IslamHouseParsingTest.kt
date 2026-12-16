@@ -104,7 +104,8 @@ class IslamHouseParsingTest {
               "hits": 612,
               "locales": ["en", "ar"],
               "prepared_by": [
-                {"id": 1, "title": "Scholar Name", "kind": "author"}
+                {"id": 1, "title": "Scholar Name", "kind": "author"},
+                {"id": 2, "title": "Translator Name", "kind": "translator"}
               ],
               "attachments": [
                 {
@@ -123,6 +124,9 @@ class IslamHouseParsingTest {
         assertEquals(2846476L, item.id)
         assertEquals("Full detailed description of the audio lecture.", item.effectiveDescription())
         assertEquals("Scholar Name", item.authorNames())
+        assertEquals("Translator Name", item.translatorNames())
+        assertEquals("https://islamhouse.com/en/audios/2846476/", item.webPageUrl("en"))
+        assertEquals("https://islamhouse.com/ar/audios/2846476/", item.webPageUrl("ar"))
         assertEquals(1, item.attachments.size)
         assertEquals("MP3", item.attachments[0].extensionType)
         assertTrue(item.attachments[0].url!!.endsWith(".mp3"))

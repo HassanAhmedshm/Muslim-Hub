@@ -24,6 +24,8 @@ Run the unit tests and debug APK build locally:
 - Preserve RTL/LTR parity and accessibility labels across Arabic and English strings (`app/src/main/java/com/muslimhub/app/core/localization/AppStrings.kt`).
 - Never commit `local.properties`, `keystore.properties`, `.jks`, `.keystore`, `.p12`, or API credentials.
 - Avoid altering bundled religious texts or fonts without citing verified primary sources.
+- **IslamHouse / HadeethEnc partner terms:** Keep all HadeethEnc and IslamHouse texts complete and unchanged, always display `Source: HadeethEnc.com` under each hadith and author/translator + `Source: IslamHouse.com` with a page link on each book/item, keep all content free and ad-free, and report any textual errors to `admin@islamhouse.com`.
+- **Release checklist for offline content:** Before cutting a new release, refresh bundled offline HadeethEnc content from the API via `python3 scripts/prepare_assets.py` so embedded hadiths stay up to date with upstream revisions.
 
 ## Pull Request Process
 1. Rebase or merge the latest `main`.

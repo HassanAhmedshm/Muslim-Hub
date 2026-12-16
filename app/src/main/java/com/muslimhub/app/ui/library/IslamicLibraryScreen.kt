@@ -50,6 +50,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -323,16 +324,20 @@ fun IslamicLibraryScreen(
                 isLoadingDetail = loadingDetail,
                 onToggleBookmark = { vm.toggleBookmark(item) },
                 onShare = {
+                    val pageUrl = item.webPageUrl(lang.code)
                     val firstUrl = item.attachments.firstOrNull { !it.url.isNullOrBlank() }?.url
                     val shareText = buildString {
                         append(item.title)
                         val author = item.authorNames()
                         if (author.isNotBlank()) append("\n— ").append(author)
+                        val translator = item.translatorNames()
+                        if (translator.isNotBlank()) append("\n").append(strings.libraryTranslatorLabel).append(": ").append(translator)
                         item.effectiveDescription()?.let { desc ->
                             append("\n\n").append(desc)
                         }
-                        if (!firstUrl.isNullOrBlank()) {
-                            append("\n\n").append(firstUrl)
+                        append("\n\n").append(pageUrl)
+                        if (!firstUrl.isNullOrBlank() && firstUrl != pageUrl) {
+                            append("\n").append(firstUrl)
                         }
                         append("\n\n").append(strings.islamHouseAttribution)
                     }
@@ -355,6 +360,15 @@ fun IslamicLibraryScreen(
                         if (!opened) {
                             Toast.makeText(context, strings.libraryNoViewerApp, Toast.LENGTH_SHORT).show()
                         }
+                    }
+                },
+                onOpenSourcePage = {
+                    val pageUrl = item.webPageUrl(lang.code)
+                    val opened = runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(pageUrl)))
+                    }.isSuccess
+                    if (!opened) {
+                        Toast.makeText(context, strings.libraryNoViewerApp, Toast.LENGTH_SHORT).show()
                     }
                 }
             )
@@ -459,10 +473,12 @@ private fun IslamHouseDetailSheet(
     isLoadingDetail: Boolean,
     onToggleBookmark: () -> Unit,
     onShare: () -> Unit,
-    onOpenAttachment: (IslamHouseAttachment) -> Unit
+    onOpenAttachment: (IslamHouseAttachment) -> Unit,
+    onOpenSourcePage: () -> Unit
 ) {
     val strings = LocalAppStrings.current
     val authors = item.authorNames()
+    val translators = item.translatorNames()
     val publishers = item.publisherNames()
     val desc = item.effectiveDescription()
 
@@ -504,6 +520,14 @@ private fun IslamHouseDetailSheet(
                 text = "${strings.libraryAuthorLabel}: $authors",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary
+            )
+        }
+        if (translators.isNotBlank()) {
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = "${strings.libraryTranslatorLabel}: $translators",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary
             )
         }
         if (publishers.isNotBlank()) {
@@ -599,10 +623,22 @@ private fun IslamHouseDetailSheet(
         }
 
         Spacer(Modifier.height(14.dp))
-        Text(
-            text = strings.islamHouseAttribution,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = strings.islamHouseAttribution,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            TextButton(onClick = onOpenSourcePage) {
+                Text(
+                    text = strings.libraryOpenOnIslamHouse,
+                    style = MaterialTheme.typography.labelMedium
+                )
+            }
+        }
     }
 }

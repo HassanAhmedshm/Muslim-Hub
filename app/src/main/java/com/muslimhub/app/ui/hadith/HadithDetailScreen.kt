@@ -151,6 +151,7 @@ fun HadithDetailScreen(
                                 if (hadith.localizedAttribution(lang).isNotBlank()) {
                                     append("\n\n— ").append(hadith.localizedAttribution(lang))
                                 }
+                                append("\n").append(strings.hadeethEncAttribution)
                             }
                             context.startActivity(
                                 Intent.createChooser(
