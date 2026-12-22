@@ -251,7 +251,7 @@ data class UserSettings(
     val quranFontType: QuranFontType = QuranFontType.UTHMANIC_HAFS,
     val quranFontSizeSp: Int = 28,
     val quranFontBold: Boolean = false,
-    val quranTajweedColored: Boolean = true,
+    val quranTajweedColored: Boolean = false,
     val lightQuranCardsInDarkMode: Boolean = false,
     val showMushafFrame: Boolean = true,
     // Location & Prayer Calculation

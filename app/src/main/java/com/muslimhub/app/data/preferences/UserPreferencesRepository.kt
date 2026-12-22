@@ -57,7 +57,7 @@ class UserPreferencesRepository(private val context: Context) {
                 FontBounds.MAX_QURAN_FONT_SP
             ),
             quranFontBold = prefs[KEY_QURAN_FONT_BOLD] ?: false,
-            quranTajweedColored = prefs[KEY_QURAN_TAJWEED_COLORED] ?: true,
+            quranTajweedColored = prefs[KEY_QURAN_TAJWEED_COLORED] ?: false,
             lightQuranCardsInDarkMode = prefs[KEY_QURAN_LIGHT_IN_DARK] ?: false,
             showMushafFrame = prefs[KEY_QURAN_MUSHAF_FRAME] ?: true,
             latitude = prefs[KEY_LATITUDE] ?: 21.4225,
@@ -120,7 +120,7 @@ class UserPreferencesRepository(private val context: Context) {
                 FontBounds.MAX_QURAN_FONT_SP
             ),
             quranFontBold = syncPrefs.getBoolean(KEY_QURAN_FONT_BOLD.name, false),
-            quranTajweedColored = syncPrefs.getBoolean(KEY_QURAN_TAJWEED_COLORED.name, true),
+            quranTajweedColored = syncPrefs.getBoolean(KEY_QURAN_TAJWEED_COLORED.name, false),
             lightQuranCardsInDarkMode = syncPrefs.getBoolean(KEY_QURAN_LIGHT_IN_DARK.name, false),
             showMushafFrame = syncPrefs.getBoolean(KEY_QURAN_MUSHAF_FRAME.name, true),
             latitude = java.lang.Double.longBitsToDouble(

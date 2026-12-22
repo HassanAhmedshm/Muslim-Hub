@@ -665,8 +665,9 @@ fun SettingsScreen(
                             onCheckedChange = { vm.setQuietHoursEnabled(it) }
                         )
                         if (settings.quietHoursEnabled) {
+                            val arrow = if (lang == AppLanguage.ARABIC) "←" else "→"
                             TextButton(onClick = { showQuietHoursDialog = true }) {
-                                Text("${strings.quietFromLabel} ${settings.quietStartHour}:00  →  ${strings.quietToLabel} ${settings.quietEndHour}:00")
+                                Text("${strings.quietFromLabel} ${settings.quietStartHour}:00  $arrow  ${strings.quietToLabel} ${settings.quietEndHour}:00")
                             }
                         }
 
