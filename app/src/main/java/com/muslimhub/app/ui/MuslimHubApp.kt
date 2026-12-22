@@ -1,5 +1,6 @@
 package com.muslimhub.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ButtonDefaults
 import com.muslimhub.app.ui.icons.AppIcons
 import androidx.compose.material3.FilledTonalButton
@@ -24,20 +27,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import kotlinx.coroutines.launch
 import com.muslimhub.app.MainActivity
 import com.muslimhub.app.core.AppContainer
 import com.muslimhub.app.core.theme.LocalAppStrings
@@ -88,23 +91,7 @@ fun MuslimHubApp(
     val strings = LocalAppStrings.current
     val context = LocalContext.current
     val playbackState by AdhanPlaybackService.playbackState.collectAsStateWithLifecycle()
-
-    LaunchedEffect(deepLinkRequest?.token) {
-        val req = deepLinkRequest ?: return@LaunchedEffect
-        when (req.destination) {
-            MainActivity.DEST_HOME -> navController.navigate(Routes.HOME) { launchSingleTop = true }
-            MainActivity.DEST_AZKAR -> navController.navigate(Routes.AZKAR) { launchSingleTop = true }
-            MainActivity.DEST_HADITH_DETAIL -> {
-                val id = req.hadithId
-                if (!id.isNullOrBlank()) {
-                    navController.navigate(Routes.hadithDetail(id)) { launchSingleTop = true }
-                } else {
-                    navController.navigate(Routes.HADITH) { launchSingleTop = true }
-                }
-            }
-        }
-        onConsumeDeepLink()
-    }
+    val coroutineScope = rememberCoroutineScope()
 
     val navTabs = listOf(
         AccessibleNavTab(Routes.HOME, AppIcons.AccessTime, strings.navPrayer),
@@ -113,14 +100,51 @@ fun MuslimHubApp(
         AccessibleNavTab(Routes.QIBLAH, AppIcons.Explore, strings.navQiblah),
         AccessibleNavTab(Routes.TASBIH, AppIcons.TouchApp, strings.navTasbih)
     )
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { navTabs.size })
+
+    val switchToTab: (String) -> Unit = { route ->
+        val targetIndex = navTabs.indexOfFirst { it.route == route }
+        if (targetIndex >= 0) {
+            coroutineScope.launch {
+                pagerState.animateScrollToPage(targetIndex)
+            }
+        }
+    }
+
+    LaunchedEffect(deepLinkRequest?.token) {
+        val req = deepLinkRequest ?: return@LaunchedEffect
+        when (req.destination) {
+            MainActivity.DEST_HOME -> {
+                navController.popBackStack(Routes.HOME, inclusive = false)
+                pagerState.scrollToPage(0)
+            }
+            MainActivity.DEST_AZKAR -> {
+                navController.popBackStack(Routes.HOME, inclusive = false)
+                pagerState.scrollToPage(1)
+            }
+            MainActivity.DEST_HADITH_DETAIL -> {
+                val id = req.hadithId
+                if (!id.isNullOrBlank()) {
+                    navController.navigate(Routes.hadithDetail(id)) { launchSingleTop = true }
+                } else {
+                    navController.popBackStack(Routes.HOME, inclusive = false)
+                    pagerState.scrollToPage(2)
+                }
+            }
+        }
+        onConsumeDeepLink()
+    }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDest = navBackStackEntry?.destination
-    val topLevelRoutes = setOf(Routes.HOME, Routes.AZKAR, Routes.HADITH, Routes.QIBLAH, Routes.TASBIH)
-    val showBottomBar = currentDest?.route in topLevelRoutes
-    val selectedRoute = navTabs.firstOrNull { tab ->
-        currentDest?.hierarchy?.any { it.route == tab.route } == true
-    }?.route
+    val showBottomBar = currentDest?.route == Routes.HOME
+    val selectedRoute = navTabs.getOrNull(pagerState.targetPage)?.route ?: Routes.HOME
+
+    BackHandler(enabled = showBottomBar && pagerState.currentPage != 0) {
+        coroutineScope.launch {
+            pagerState.animateScrollToPage(0)
+        }
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -130,15 +154,7 @@ fun MuslimHubApp(
                     tabs = navTabs,
                     selectedRoute = selectedRoute,
                     settings = settings,
-                    onSelectTab = { route ->
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
+                    onSelectTab = switchToTab
                 )
             }
         }
@@ -201,26 +217,45 @@ fun MuslimHubApp(
                     startDestination = Routes.HOME
                 ) {
                     composable(Routes.HOME) {
-                        HomeScreen(
-                            container = container,
-                            settings = settings,
-                            onOpenSettings = { navController.navigate(Routes.SETTINGS) },
-                            onOpenAdhanSettings = { navController.navigate(Routes.adhanSettings()) },
-                            onOpenCityPicker = { navController.navigate(Routes.CITY_PICKER) },
-                            onOpenAzkarCategory = { id -> navController.navigate(Routes.azkarDetail(id)) },
-                            onOpenHadithDetail = { id -> navController.navigate(Routes.hadithDetail(id)) },
-                            onOpenQiblah = { navController.navigate(Routes.QIBLAH) },
-                            onOpenTasbih = { navController.navigate(Routes.TASBIH) },
-                            onOpenIslamicLibrary = { navController.navigate(Routes.ISLAMIC_LIBRARY) }
-                        )
-                    }
-                    composable(Routes.AZKAR) {
-                        AzkarListScreen(
-                            container = container,
-                            settings = settings,
-                            onOpenCategory = { id -> navController.navigate(Routes.azkarDetail(id)) },
-                            onOpenFavorites = { navController.navigate(Routes.AZKAR_FAVORITES) }
-                        )
+                        HorizontalPager(
+                            state = pagerState,
+                            modifier = Modifier.fillMaxSize()
+                        ) { page ->
+                            when (page) {
+                                0 -> HomeScreen(
+                                    container = container,
+                                    settings = settings,
+                                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                                    onOpenAdhanSettings = { navController.navigate(Routes.adhanSettings()) },
+                                    onOpenCityPicker = { navController.navigate(Routes.CITY_PICKER) },
+                                    onOpenAzkarCategory = { id -> navController.navigate(Routes.azkarDetail(id)) },
+                                    onOpenHadithDetail = { id -> navController.navigate(Routes.hadithDetail(id)) },
+                                    onOpenQiblah = { switchToTab(Routes.QIBLAH) },
+                                    onOpenTasbih = { switchToTab(Routes.TASBIH) },
+                                    onOpenIslamicLibrary = { navController.navigate(Routes.ISLAMIC_LIBRARY) }
+                                )
+                                1 -> AzkarListScreen(
+                                    container = container,
+                                    settings = settings,
+                                    onOpenCategory = { id -> navController.navigate(Routes.azkarDetail(id)) },
+                                    onOpenFavorites = { navController.navigate(Routes.AZKAR_FAVORITES) }
+                                )
+                                2 -> HadithListScreen(
+                                    container = container,
+                                    settings = settings,
+                                    onOpenHadith = { id -> navController.navigate(Routes.hadithDetail(id)) },
+                                    onOpenIslamicLibrary = { navController.navigate(Routes.ISLAMIC_LIBRARY) }
+                                )
+                                3 -> QiblahScreen(
+                                    settings = settings,
+                                    onOpenCityPicker = { navController.navigate(Routes.CITY_PICKER) }
+                                )
+                                4 -> TasbihScreen(
+                                    container = container,
+                                    settings = settings
+                                )
+                            }
+                        }
                     }
                     composable(
                         route = Routes.AZKAR_DETAIL,
@@ -244,14 +279,6 @@ fun MuslimHubApp(
                             onBack = { navController.popBackStack() }
                         )
                     }
-                    composable(Routes.HADITH) {
-                        HadithListScreen(
-                            container = container,
-                            settings = settings,
-                            onOpenHadith = { id -> navController.navigate(Routes.hadithDetail(id)) },
-                            onOpenIslamicLibrary = { navController.navigate(Routes.ISLAMIC_LIBRARY) }
-                        )
-                    }
                     composable(Routes.ISLAMIC_LIBRARY) {
                         IslamicLibraryScreen(
                             container = container,
@@ -269,18 +296,6 @@ fun MuslimHubApp(
                             settings = settings,
                             hadithId = hadithId,
                             onBack = { navController.popBackStack() }
-                        )
-                    }
-                    composable(Routes.QIBLAH) {
-                        QiblahScreen(
-                            settings = settings,
-                            onOpenCityPicker = { navController.navigate(Routes.CITY_PICKER) }
-                        )
-                    }
-                    composable(Routes.TASBIH) {
-                        TasbihScreen(
-                            container = container,
-                            settings = settings
                         )
                     }
                     composable(

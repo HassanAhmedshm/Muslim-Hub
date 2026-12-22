@@ -2,814 +2,817 @@ package com.muslimhub.app.core.localization
 
 import com.muslimhub.app.data.model.AppLanguage
 
-data class AppStrings(
-    val appName: String,
-    val langToggleLabel: String,
+interface AppStrings {
+    val appName: String
+    val langToggleLabel: String
     // Bottom Navigation
-    val navPrayer: String,
-    val navAzkhar: String,
-    val navHadith: String,
-    val navQiblah: String,
-    val navTasbih: String,
+    val navPrayer: String
+    val navAzkhar: String
+    val navHadith: String
+    val navQiblah: String
+    val navTasbih: String
     // Home Screen
-    val nextPrayerLabel: String,
-    val remainingLabel: String,
-    val todayLabel: String,
-    val prayerScheduleTitle: String,
-    val setLocationTitle: String,
-    val setLocationBody: String,
-    val useGps: String,
-    val chooseCity: String,
-    val locatingMsg: String,
-    val gpsSuccessToast: String,
-    val gpsDisabledError: String,
-    val gpsFailedError: String,
-    val morningAzkarShortcut: String,
-    val eveningAzkarShortcut: String,
-    val dailyHadithTitle: String,
-    val readExplanation: String,
-    val quickTools: String,
-    val openQiblah: String,
-    val openTasbih: String,
-    val settingsTooltip: String,
-    val darkModeTooltip: String,
-    val adhanPlayingBanner: String,
-    val stopAdhan: String,
-    val reminderEnabledToast: String,
-    val reminderDisabledToast: String,
+    val nextPrayerLabel: String
+    val remainingLabel: String
+    val todayLabel: String
+    val prayerScheduleTitle: String
+    val setLocationTitle: String
+    val setLocationBody: String
+    val useGps: String
+    val chooseCity: String
+    val locatingMsg: String
+    val gpsSuccessToast: String
+    val gpsDisabledError: String
+    val gpsFailedError: String
+    val morningAzkarShortcut: String
+    val eveningAzkarShortcut: String
+    val dailyHadithTitle: String
+    val readExplanation: String
+    val quickTools: String
+    val openQiblah: String
+    val openTasbih: String
+    val settingsTooltip: String
+    val darkModeTooltip: String
+    val adhanPlayingBanner: String
+    val stopAdhan: String
+    val reminderEnabledToast: String
+    val reminderDisabledToast: String
     // Azkhar Screens
-    val azkarTitle: String,
-    val azkarSearchHint: String,
-    val dailyEssentials: String,
-    val allChapters: String,
-    val favoritesTitle: String,
-    val noFavoritesYet: String,
-    val completedBadge: String,
-    val resetProgress: String,
-    val resetDone: String,
-    val transliterationLabel: String,
-    val translationLabel: String,
-    val repeatUnit: String,
-    val itemsCountFormat: (Int) -> String,
-    val progressFormat: (Int, Int) -> String,
-    val noAzkarMatch: String,
-    val fontDisplaySettings: String,
-    val quranVerseBadge: String,
-    val duaCollectionTitle: String,
-    val duaCollectionSubtitle: (Int, Int) -> String,
-    val duaOccasionsHeader: (Int) -> String,
-    val duaBadge: String,
-    val sunnahBadge: String,
+    val azkarTitle: String
+    val azkarSearchHint: String
+    val dailyEssentials: String
+    val allChapters: String
+    val favoritesTitle: String
+    val noFavoritesYet: String
+    val completedBadge: String
+    val resetProgress: String
+    val resetDone: String
+    val transliterationLabel: String
+    val translationLabel: String
+    val repeatUnit: String
+    val itemsCountFormat: (Int) -> String
+    val progressFormat: (Int, Int) -> String
+    val noAzkarMatch: String
+    val fontDisplaySettings: String
+    val quranVerseBadge: String
+    val duaCollectionTitle: String
+    val duaCollectionSubtitle: (Int, Int) -> String
+    val duaOccasionsHeader: (Int) -> String
+    val duaBadge: String
+    val sunnahBadge: String
     // Hadith Screens
-    val hadithLibraryTitle: String,
-    val hadithSearchHint: String,
-    val offlineTab: String,
-    val onlineTab: String,
-    val bookmarksTab: String,
-    val allCategories: String,
-    val loadMore: String,
-    val loadingOnline: String,
-    val onlineErrorMsg: String,
-    val retry: String,
-    val noBookmarksYet: String,
-    val noHadithsFound: String,
-    val arabicTextHeader: String,
-    val translationHeader: String,
-    val explanationHeader: String,
-    val explanationLangEn: String,
-    val explanationLangAr: String,
-    val explanationLangBoth: String,
-    val benefitsHeader: String,
-    val referenceHeader: String,
-    val gradeLabel: String,
-    val sourceLabel: String,
-    val shareHadith: String,
-    val bookmarkSaved: String,
-    val bookmarkRemoved: String,
-    val saveCategoryOffline: String,
-    val savedOfflineFormat: (Int) -> String,
-    val savingOfflineFormat: (Int, Int) -> String,
-    val offlineCachedBanner: String,
-    val hadeethEncAttribution: String,
-    val openIslamicLibraryTitle: String,
-    val openIslamicLibrarySubtitle: String,
+    val hadithLibraryTitle: String
+    val hadithSearchHint: String
+    val offlineTab: String
+    val onlineTab: String
+    val bookmarksTab: String
+    val allCategories: String
+    val loadMore: String
+    val loadingOnline: String
+    val onlineErrorMsg: String
+    val retry: String
+    val noBookmarksYet: String
+    val noHadithsFound: String
+    val arabicTextHeader: String
+    val translationHeader: String
+    val explanationHeader: String
+    val explanationLangEn: String
+    val explanationLangAr: String
+    val explanationLangBoth: String
+    val benefitsHeader: String
+    val referenceHeader: String
+    val gradeLabel: String
+    val sourceLabel: String
+    val shareHadith: String
+    val bookmarkSaved: String
+    val bookmarkRemoved: String
+    val saveCategoryOffline: String
+    val savedOfflineFormat: (Int) -> String
+    val savingOfflineFormat: (Int, Int) -> String
+    val offlineCachedBanner: String
+    val hadeethEncAttribution: String
+    val openIslamicLibraryTitle: String
+    val openIslamicLibrarySubtitle: String
     // IslamHouse Islamic Library
-    val islamicLibraryTitle: String,
-    val libraryTabBooks: String,
-    val libraryTabArticles: String,
-    val libraryTabAudios: String,
-    val libraryTabSaved: String,
-    val libraryLoadingMsg: String,
-    val libraryErrorMsg: String,
-    val libraryOfflineCachedBanner: String,
-    val libraryNoSavedYet: String,
-    val libraryEmptyList: String,
-    val libraryAttachmentsHeader: String,
-    val libraryOpenAttachment: String,
-    val libraryNoViewerApp: String,
-    val libraryAuthorLabel: String,
-    val libraryTranslatorLabel: String,
-    val libraryPublisherLabel: String,
-    val libraryOpenOnIslamHouse: String,
-    val libraryShareItem: String,
-    val islamHouseAttribution: String,
+    val islamicLibraryTitle: String
+    val libraryTabBooks: String
+    val libraryTabArticles: String
+    val libraryTabAudios: String
+    val libraryTabSaved: String
+    val libraryLoadingMsg: String
+    val libraryErrorMsg: String
+    val libraryOfflineCachedBanner: String
+    val libraryNoSavedYet: String
+    val libraryEmptyList: String
+    val libraryAttachmentsHeader: String
+    val libraryOpenAttachment: String
+    val libraryNoViewerApp: String
+    val libraryAuthorLabel: String
+    val libraryTranslatorLabel: String
+    val libraryPublisherLabel: String
+    val libraryOpenOnIslamHouse: String
+    val libraryShareItem: String
+    val islamHouseAttribution: String
     // Sources & Attribution + Cache in Settings
-    val sectionSourcesAttribution: String,
-    val sourcesHadeethEncDesc: String,
-    val sourcesIslamHouseDesc: String,
-    val sourcesKfgqpcDesc: String,
-    val sourcesAdhanDesc: String,
-    val clearLibraryCacheLabel: String,
-    val clearLibraryCacheSubFormat: (String) -> String,
-    val libraryCacheClearedToast: String,
-    val libraryCacheEmpty: String,
+    val sectionSourcesAttribution: String
+    val sourcesHadeethEncDesc: String
+    val sourcesIslamHouseDesc: String
+    val sourcesKfgqpcDesc: String
+    val sourcesAdhanDesc: String
+    val clearLibraryCacheLabel: String
+    val clearLibraryCacheSubFormat: (String) -> String
+    val libraryCacheClearedToast: String
+    val libraryCacheEmpty: String
     // Qiblah Compass
-    val qiblahTitle: String,
-    val qiblahBearingLabel: String,
-    val distanceToMakkahLabel: String,
-    val kmUnit: String,
-    val facingQiblah: String,
-    val turnLeft: String,
-    val turnRight: String,
-    val calibrateCompass: String,
-    val calibrateTitle: String,
-    val calibrateBody: String,
-    val gotIt: String,
-    val sensorAccuracyHigh: String,
-    val sensorAccuracyMedium: String,
-    val sensorAccuracyLow: String,
-    val noMagnetometerWarning: String,
-    val cardinalN: String,
-    val cardinalE: String,
-    val cardinalS: String,
-    val cardinalW: String,
+    val qiblahTitle: String
+    val qiblahBearingLabel: String
+    val distanceToMakkahLabel: String
+    val kmUnit: String
+    val facingQiblah: String
+    val turnLeft: String
+    val turnRight: String
+    val calibrateCompass: String
+    val calibrateTitle: String
+    val calibrateBody: String
+    val gotIt: String
+    val sensorAccuracyHigh: String
+    val sensorAccuracyMedium: String
+    val sensorAccuracyLow: String
+    val noMagnetometerWarning: String
+    val cardinalN: String
+    val cardinalE: String
+    val cardinalS: String
+    val cardinalW: String
     // Tasbih Counter
-    val tasbihTitle: String,
-    val tasbihFatimahLabel: String,
-    val randomDhikrModeLabel: String,
-    val tapToShuffleHint: String,
-    val addCustomDhikr: String,
-    val customArabicHint: String,
-    val customTranslitHint: String,
-    val customTranslationHint: String,
-    val customTargetHint: String,
-    val save: String,
-    val cancel: String,
-    val reset: String,
-    val undo: String,
-    val countResetSnackbar: String,
-    val targetLabel: String,
-    val unlimitedLabel: String,
-    val todayTotalLabel: String,
-    val lifetimeTotalLabel: String,
-    val tapToCount: String,
-    val hapticLabel: String,
-    val deleteCustomPreset: String,
+    val tasbihTitle: String
+    val tasbihFatimahLabel: String
+    val randomDhikrModeLabel: String
+    val tapToShuffleHint: String
+    val addCustomDhikr: String
+    val customArabicHint: String
+    val customTranslitHint: String
+    val customTranslationHint: String
+    val customTargetHint: String
+    val save: String
+    val cancel: String
+    val reset: String
+    val undo: String
+    val countResetSnackbar: String
+    val targetLabel: String
+    val unlimitedLabel: String
+    val todayTotalLabel: String
+    val lifetimeTotalLabel: String
+    val tapToCount: String
+    val hapticLabel: String
+    val deleteCustomPreset: String
     // Settings & Typography / Noor Quran
-    val settingsTitle: String,
-    val sectionLanguageAppearance: String,
-    val appLanguageLabel: String,
-    val englishOption: String,
-    val arabicOption: String,
-    val themeModeLabel: String,
-    val themeSystem: String,
-    val themeLight: String,
-    val themeDark: String,
-    val sectionTypographyAccessibility: String,
-    val arabicFontTypeLabel: String,
-    val arabicFontSizeLabel: String,
-    val arabicBoldLabel: String,
-    val uiFontSizeLabel: String,
-    val uiBoldLabel: String,
-    val controlStyleLabel: String,
-    val sectionQuranInAzkar: String,
-    val useCustomQuranSettingsLabel: String,
-    val useCustomQuranSettingsSub: String,
-    val quranFontTypeLabel: String,
-    val quranFontSizeLabel: String,
-    val quranBoldLabel: String,
-    val quranTajweedColoredLabel: String,
-    val quranTajweedColoredSub: String,
-    val tajweedLegendTitle: String,
-    val lightQuranCardsLabel: String,
-    val lightQuranCardsSub: String,
-    val mushafFrameLabel: String,
-    val mushafFrameSub: String,
-    val fontPreviewLabel: String,
-    val decreaseFontDesc: String,
-    val increaseFontDesc: String,
-    val showTransliterationLabel: String,
-    val showTranslationInAzkarLabel: String,
-    val sectionLocationPrayer: String,
-    val currentLocationLabel: String,
-    val detectGpsButton: String,
-    val pickCityButton: String,
-    val calcMethodLabel: String,
-    val asrMadhabLabel: String,
-    val highLatLabel: String,
-    val manualAdjustmentsLabel: String,
-    val manualAdjustmentsSubtitle: String,
-    val minutesUnit: String,
-    val sectionPrayerRemindersAdhan: String,
-    val prayerRemindersMaster: String,
-    val prayerRemindersSubtitle: String,
-    val prePrayerReminderLabel: String,
-    val prePrayerOff: String,
-    val prePrayerMinFormat: (Int) -> String,
-    val enableAdhanAudio: String,
-    val enableAdhanAudioSub: String,
-    val adhanSetupRequiredSub: String,
-    val adhanSettingsShortcut: String,
-    val adhanStatusOn: String,
-    val adhanStatusOff: String,
-    val useFajrAdhanLabel: String,
-    val useFajrAdhanSub: String,
-    val adhanLibraryTitle: String,
-    val selectedAdhanPrefix: String,
-    val testPrayerReminder: String,
-    val sectionDhikrReminders: String,
-    val dhikrRemindersMaster: String,
-    val dhikrRemindersSubtitle: String,
-    val dhikrFrequencyLabel: String,
-    val quietHoursLabel: String,
-    val quietHoursSubtitle: String,
-    val quietFromLabel: String,
-    val quietToLabel: String,
-    val testDhikrReminder: String,
-    val sectionPermissions: String,
-    val notifPermissionLabel: String,
-    val exactAlarmPermissionLabel: String,
-    val locationPermissionLabel: String,
-    val statusGranted: String,
-    val statusNeeded: String,
-    val grantAction: String,
-    val previewPlay: String,
-    val previewStop: String,
-    val adhanFilterAll: String,
-    val adhanFilterRegular: String,
-    val adhanFilterFajr: String,
-    val adhanFilterMakkiMadani: String,
-    val adhanFilterEgyptian: String,
-    val adhanFilterDownloaded: String,
-    val adhanDownload: String,
-    val adhanDownloading: String,
-    val adhanDownloadedBadge: String,
-    val adhanBundledBadge: String,
-    val adhanActiveFajrBadge: String,
-    val adhanActiveRegularBadge: String,
-    val adhanDeleteDownloaded: String,
-    val cityPickerTitle: String,
-    val citySearchHint: String,
-    val customCoordinatesTitle: String,
-    val customCityNameHint: String,
-    val latitudeHint: String,
-    val longitudeHint: String,
-    val applyCoordinates: String,
+    val settingsTitle: String
+    val sectionLanguageAppearance: String
+    val appLanguageLabel: String
+    val englishOption: String
+    val arabicOption: String
+    val themeModeLabel: String
+    val themeSystem: String
+    val themeLight: String
+    val themeDark: String
+    val sectionTypographyAccessibility: String
+    val arabicFontTypeLabel: String
+    val arabicFontSizeLabel: String
+    val arabicBoldLabel: String
+    val uiFontSizeLabel: String
+    val uiBoldLabel: String
+    val controlStyleLabel: String
+    val sectionQuranInAzkar: String
+    val useCustomQuranSettingsLabel: String
+    val useCustomQuranSettingsSub: String
+    val quranFontTypeLabel: String
+    val quranFontSizeLabel: String
+    val quranBoldLabel: String
+    val quranTajweedColoredLabel: String
+    val quranTajweedColoredSub: String
+    val tajweedLegendTitle: String
+    val lightQuranCardsLabel: String
+    val lightQuranCardsSub: String
+    val mushafFrameLabel: String
+    val mushafFrameSub: String
+    val fontPreviewLabel: String
+    val decreaseFontDesc: String
+    val increaseFontDesc: String
+    val showTransliterationLabel: String
+    val showTranslationInAzkarLabel: String
+    val sectionLocationPrayer: String
+    val currentLocationLabel: String
+    val detectGpsButton: String
+    val pickCityButton: String
+    val calcMethodLabel: String
+    val asrMadhabLabel: String
+    val highLatLabel: String
+    val manualAdjustmentsLabel: String
+    val manualAdjustmentsSubtitle: String
+    val minutesUnit: String
+    val sectionPrayerRemindersAdhan: String
+    val prayerRemindersMaster: String
+    val prayerRemindersSubtitle: String
+    val prePrayerReminderLabel: String
+    val prePrayerOff: String
+    val prePrayerMinFormat: (Int) -> String
+    val enableAdhanAudio: String
+    val enableAdhanAudioSub: String
+    val adhanSetupRequiredSub: String
+    val adhanSettingsShortcut: String
+    val adhanStatusOn: String
+    val adhanStatusOff: String
+    val useFajrAdhanLabel: String
+    val useFajrAdhanSub: String
+    val adhanLibraryTitle: String
+    val selectedAdhanPrefix: String
+    val testPrayerReminder: String
+    val sectionDhikrReminders: String
+    val dhikrRemindersMaster: String
+    val dhikrRemindersSubtitle: String
+    val dhikrFrequencyLabel: String
+    val quietHoursLabel: String
+    val quietHoursSubtitle: String
+    val quietFromLabel: String
+    val quietToLabel: String
+    val testDhikrReminder: String
+    val sectionPermissions: String
+    val notifPermissionLabel: String
+    val exactAlarmPermissionLabel: String
+    val locationPermissionLabel: String
+    val statusGranted: String
+    val statusNeeded: String
+    val grantAction: String
+    val previewPlay: String
+    val previewStop: String
+    val adhanFilterAll: String
+    val adhanFilterRegular: String
+    val adhanFilterFajr: String
+    val adhanFilterMakkiMadani: String
+    val adhanFilterEgyptian: String
+    val adhanFilterDownloaded: String
+    val adhanDownload: String
+    val adhanDownloading: String
+    val adhanDownloadedBadge: String
+    val adhanBundledBadge: String
+    val adhanActiveFajrBadge: String
+    val adhanActiveRegularBadge: String
+    val adhanDeleteDownloaded: String
+    val cityPickerTitle: String
+    val citySearchHint: String
+    val customCoordinatesTitle: String
+    val customCityNameHint: String
+    val latitudeHint: String
+    val longitudeHint: String
+    val applyCoordinates: String
     // Notifications & Widgets
-    val prayerNotifTitle: (String) -> String,
-    val prayerNotifBody: (String) -> String,
-    val prePrayerNotifTitle: (Int, String) -> String,
-    val prePrayerNotifBody: (String) -> String,
-    val dhikrNotifTitle: String,
-    val dhikrNotifAction: String,
-    val dhikrNotifRepeat: (Int) -> String,
-    val widgetNextPrefix: String,
-    val widgetHadithBadge: String,
+    val prayerNotifTitle: (String) -> String
+    val prayerNotifBody: (String) -> String
+    val prePrayerNotifTitle: (Int, String) -> String
+    val prePrayerNotifBody: (String) -> String
+    val dhikrNotifTitle: String
+    val dhikrNotifAction: String
+    val dhikrNotifRepeat: (Int) -> String
+    val widgetNextPrefix: String
+    val widgetHadithBadge: String
     val widgetDhikrBadge: String
-)
+}
 
 object AppStringsProvider {
-    val english = AppStrings(
-        appName = "Muslim Hub",
-        langToggleLabel = "عربي",
-        navPrayer = "Prayer",
-        navAzkhar = "Azkhar",
-        navHadith = "Hadith",
-        navQiblah = "Qiblah",
-        navTasbih = "Tasbih",
-        nextPrayerLabel = "Next Prayer",
-        remainingLabel = "Time remaining",
-        todayLabel = "Today",
-        prayerScheduleTitle = "Prayer Times",
-        setLocationTitle = "Set your location",
-        setLocationBody = "Detect GPS or pick your city for accurate local prayer times and Qiblah direction.",
-        useGps = "Use GPS",
-        chooseCity = "Choose City",
-        locatingMsg = "Detecting location...",
-        gpsSuccessToast = "Location updated",
-        gpsDisabledError = "Location services are turned off. Enable GPS or choose a city.",
-        gpsFailedError = "Could not detect GPS location. Please choose a city.",
-        morningAzkarShortcut = "Morning Azkhar",
-        eveningAzkarShortcut = "Evening Azkhar",
-        dailyHadithTitle = "Prophetic Hadith",
-        readExplanation = "Read Explanation",
-        quickTools = "Quick Worship Tools",
-        openQiblah = "Qiblah Compass",
-        openTasbih = "Tasbih Counter",
-        settingsTooltip = "Settings",
-        darkModeTooltip = "Toggle Dark Mode",
-        adhanPlayingBanner = "Adhan is playing",
-        stopAdhan = "Stop",
-        reminderEnabledToast = "reminder enabled",
-        reminderDisabledToast = "reminder muted",
-        azkarTitle = "Hisn al-Muslim Azkhar",
-        azkarSearchHint = "Search chapters or Arabic / English adhkar...",
-        dailyEssentials = "Daily Essentials",
-        allChapters = "All Chapters",
-        favoritesTitle = "Favorites",
-        noFavoritesYet = "Tap the heart on any dhikr to save it here.",
-        completedBadge = "Done",
-        resetProgress = "Reset",
-        resetDone = "Chapter counters reset",
-        transliterationLabel = "Transliteration",
-        translationLabel = "Translation",
-        repeatUnit = "times",
-        itemsCountFormat = { n -> "$n adhkar" },
-        progressFormat = { done, total -> "$done / $total completed" },
-        noAzkarMatch = "No matching adhkar chapters found.",
-        fontDisplaySettings = "Font & Display",
-        quranVerseBadge = "Qur'an",
-        duaCollectionTitle = "Du'as from the Qur'an & Sunnah",
-        duaCollectionSubtitle = { duas, occasions -> "$duas du'as across $occasions occasions" },
-        duaOccasionsHeader = { n -> "Supplications by occasion ($n)" },
-        duaBadge = "Du'a",
-        sunnahBadge = "Sunnah",
-        hadithLibraryTitle = "Hadith Library",
-        hadithSearchHint = "Search hadiths, topics, or narrators...",
-        offlineTab = "Offline Library",
-        onlineTab = "Explore Online",
-        bookmarksTab = "Bookmarks",
-        allCategories = "All",
-        loadMore = "Load More",
-        loadingOnline = "Loading authentic hadiths...",
-        onlineErrorMsg = "Could not connect to HadeethEnc. Offline library remains fully available.",
-        retry = "Retry",
-        noBookmarksYet = "Bookmark any hadith to keep it ready offline.",
-        noHadithsFound = "No hadiths matched your filter.",
-        arabicTextHeader = "Arabic Text",
-        translationHeader = "English Translation",
-        explanationHeader = "Explanation (Sharh)",
-        explanationLangEn = "English",
-        explanationLangAr = "العربية",
-        explanationLangBoth = "Both",
-        benefitsHeader = "Key Benefits & Lessons",
-        referenceHeader = "Sources & Reference",
-        gradeLabel = "Grade",
-        sourceLabel = "Source",
-        shareHadith = "Share",
-        bookmarkSaved = "Saved to Bookmarks",
-        bookmarkRemoved = "Removed from Bookmarks",
-        saveCategoryOffline = "Save Offline",
-        savedOfflineFormat = { n -> "Saved Offline ($n)" },
-        savingOfflineFormat = { cur, total -> "Saving ($cur/$total)…" },
-        offlineCachedBanner = "Showing offline saved list from HadeethEnc",
-        hadeethEncAttribution = "Source: HadeethEnc.com",
-        openIslamicLibraryTitle = "Islamic Library",
-        openIslamicLibrarySubtitle = "Books, articles & audio via IslamHouse.com",
-        islamicLibraryTitle = "Islamic Library",
-        libraryTabBooks = "Books",
-        libraryTabArticles = "Articles",
-        libraryTabAudios = "Audio",
-        libraryTabSaved = "Saved",
-        libraryLoadingMsg = "Loading from IslamHouse.com…",
-        libraryErrorMsg = "Could not connect to IslamHouse.com. Check your connection or view saved items.",
-        libraryOfflineCachedBanner = "Offline mode — showing last saved list",
-        libraryNoSavedYet = "Bookmark any book, article, or audio to keep it ready offline.",
-        libraryEmptyList = "No items available right now.",
-        libraryAttachmentsHeader = "Attachments & Downloads",
-        libraryOpenAttachment = "Open",
-        libraryNoViewerApp = "No app found to open this link.",
-        libraryAuthorLabel = "Author",
-        libraryTranslatorLabel = "Translator",
-        libraryPublisherLabel = "Publisher",
-        libraryOpenOnIslamHouse = "Open on IslamHouse.com",
-        libraryShareItem = "Share",
-        islamHouseAttribution = "Source: IslamHouse.com",
-        sectionSourcesAttribution = "Sources & Attribution",
-        sourcesHadeethEncDesc = "Authentic Prophetic Hadith encyclopedia & bilingual explanations",
-        sourcesIslamHouseDesc = "Bilingual Islamic books, articles & audio library",
-        sourcesKfgqpcDesc = "Uthmanic Hafs Qur'an script (King Fahd Glorious Qur'an Printing Complex)",
-        sourcesAdhanDesc = "Astronomical prayer time & Qiblah calculations",
-        clearLibraryCacheLabel = "Clear Offline Library Cache",
-        clearLibraryCacheSubFormat = { size -> "HadeethEnc & IslamHouse cached data ($size)" },
-        libraryCacheClearedToast = "Offline library cache cleared",
-        libraryCacheEmpty = "0 KB",
-        qiblahTitle = "Qiblah Compass",
-        qiblahBearingLabel = "Qiblah Bearing",
-        distanceToMakkahLabel = "Distance to Kaaba",
-        kmUnit = "km",
-        facingQiblah = "You are facing the Qiblah",
-        turnLeft = "Turn slightly left",
-        turnRight = "Turn slightly right",
-        calibrateCompass = "Calibrate",
-        calibrateTitle = "Calibrate Compass",
-        calibrateBody = "Move your phone slowly in a figure-8 motion away from metal objects or magnetic cases for best accuracy.",
-        gotIt = "Got it",
-        sensorAccuracyHigh = "High accuracy",
-        sensorAccuracyMedium = "Medium accuracy",
-        sensorAccuracyLow = "Low accuracy — calibrate",
-        noMagnetometerWarning = "No compass sensor detected on this device. Use the Qiblah bearing above with true north.",
-        cardinalN = "N",
-        cardinalE = "E",
-        cardinalS = "S",
-        cardinalW = "W",
-        tasbihTitle = "Tasbih Counter",
-        tasbihFatimahLabel = "Tasbih Fatimah (33-33-34)",
-        randomDhikrModeLabel = "Random Dhikr",
-        tapToShuffleHint = "Tap to count & next dhikr",
-        addCustomDhikr = "Custom",
-        customArabicHint = "Arabic text (e.g. سُبْحَانَ اللَّهِ)",
-        customTranslitHint = "Transliteration (optional)",
-        customTranslationHint = "English meaning (optional)",
-        customTargetHint = "Target count (0 = unlimited)",
-        save = "Save",
-        cancel = "Cancel",
-        reset = "Reset",
-        undo = "Undo",
-        countResetSnackbar = "Counter reset",
-        targetLabel = "Target",
-        unlimitedLabel = "Free",
-        todayTotalLabel = "Today",
-        lifetimeTotalLabel = "All-time",
-        tapToCount = "Tap to count",
-        hapticLabel = "Haptic",
-        deleteCustomPreset = "Delete",
-        settingsTitle = "Settings",
-        sectionLanguageAppearance = "Language & Appearance",
-        appLanguageLabel = "App Language",
-        englishOption = "English",
-        arabicOption = "العربية",
-        themeModeLabel = "Theme",
-        themeSystem = "System",
-        themeLight = "Light",
-        themeDark = "Dark",
-        sectionTypographyAccessibility = "Fonts & Accessibility",
-        arabicFontTypeLabel = "Arabic Text Font",
-        arabicFontSizeLabel = "Azkhar & Hadith Arabic Size",
-        arabicBoldLabel = "Bold Arabic Text",
-        uiFontSizeLabel = "Interface & Translation Size",
-        uiBoldLabel = "Bold Interface Text",
-        controlStyleLabel = "Button Control Style",
-        sectionQuranInAzkar = "Qur'an Verses in Azkhar",
-        useCustomQuranSettingsLabel = "Dedicated Qur'an Typography",
-        useCustomQuranSettingsSub = "Use separate Mushaf font, size, bold, and Tajweed colors for Qur'an verses in Azkhar",
-        quranFontTypeLabel = "Qur'an Mushaf Font",
-        quranFontSizeLabel = "Qur'an Font Size",
-        quranBoldLabel = "Bold Qur'an Text",
-        quranTajweedColoredLabel = "Colored Tajweed Letters",
-        quranTajweedColoredSub = "Highlight Madd, Ghunnah, Qalqalah, Tafkheem & silent letters",
-        tajweedLegendTitle = "Tajweed Color Guide",
-        lightQuranCardsLabel = "Keep Qur'an Cards Light in Dark Mode",
-        lightQuranCardsSub = "Warm paper surface for Qur'an cards while UI stays dark",
-        mushafFrameLabel = "Classic Mushaf Border Frame",
-        mushafFrameSub = "Subtle double-ruled border around Qur'an passages",
-        fontPreviewLabel = "Live Preview",
-        decreaseFontDesc = "Decrease font size",
-        increaseFontDesc = "Increase font size",
-        showTransliterationLabel = "Show Transliteration in Azkhar",
-        showTranslationInAzkarLabel = "Show Translation in Azkhar",
-        sectionLocationPrayer = "Location & Prayer Calculation",
-        currentLocationLabel = "Location",
-        detectGpsButton = "Detect GPS",
-        pickCityButton = "Choose City",
-        calcMethodLabel = "Calculation Method",
-        asrMadhabLabel = "Asr Juristic Method",
-        highLatLabel = "High Latitude Rule",
-        manualAdjustmentsLabel = "Manual Minute Adjustments",
-        manualAdjustmentsSubtitle = "Fine-tune individual prayer times (-30 to +30 min)",
-        minutesUnit = "min",
-        sectionPrayerRemindersAdhan = "Prayer Reminders & Adhan",
-        prayerRemindersMaster = "Prayer Reminders",
-        prayerRemindersSubtitle = "Notify when prayer times enter",
-        prePrayerReminderLabel = "Pre-Prayer Reminder",
-        prePrayerOff = "Off",
-        prePrayerMinFormat = { m -> "$m min before" },
-        enableAdhanAudio = "Play Adhan Audio",
-        enableAdhanAudioSub = "Play selected muezzin Adhan at prayer time. Press a volume button to silence it.",
-        adhanSetupRequiredSub = "Set your location first to enable Adhan audio.",
-        adhanSettingsShortcut = "Adhan & reminder settings",
-        adhanStatusOn = "Adhan audio: On",
-        adhanStatusOff = "Adhan audio: Off",
-        useFajrAdhanLabel = "Special Fajr Adhan",
-        useFajrAdhanSub = "Includes 'As-Salatu Khayrun min an-Nawm' for Fajr",
-        adhanLibraryTitle = "Adhan Audio Library",
-        selectedAdhanPrefix = "Selected",
-        testPrayerReminder = "Test Prayer & Adhan",
-        sectionDhikrReminders = "Dhikr Reminders",
-        dhikrRemindersMaster = "Periodic Dhikr Reminders",
-        dhikrRemindersSubtitle = "Receive calm remembrance notifications",
-        dhikrFrequencyLabel = "Reminder Frequency",
-        quietHoursLabel = "Quiet Hours",
-        quietHoursSubtitle = "Pause dhikr notifications during sleep hours",
-        quietFromLabel = "Start",
-        quietToLabel = "End",
-        testDhikrReminder = "Send Test Dhikr",
-        sectionPermissions = "Permissions & Reliability",
-        notifPermissionLabel = "Notifications",
-        exactAlarmPermissionLabel = "Exact Prayer Alarms",
-        locationPermissionLabel = "GPS Location Access",
-        statusGranted = "Enabled",
-        statusNeeded = "Needed",
-        grantAction = "Enable",
-        previewPlay = "Preview",
-        previewStop = "Stop",
-        adhanFilterAll = "All",
-        adhanFilterRegular = "Regular",
-        adhanFilterFajr = "Fajr",
-        adhanFilterMakkiMadani = "Makki & Madani",
-        adhanFilterEgyptian = "Egyptian",
-        adhanFilterDownloaded = "Downloaded",
-        adhanDownload = "Download",
-        adhanDownloading = "Downloading…",
-        adhanDownloadedBadge = "Downloaded",
-        adhanBundledBadge = "Built-in",
-        adhanActiveFajrBadge = "Active for Fajr",
-        adhanActiveRegularBadge = "Active",
-        adhanDeleteDownloaded = "Remove download",
-        cityPickerTitle = "Select City",
-        citySearchHint = "Search city or country...",
-        customCoordinatesTitle = "Enter Coordinates Manually",
-        customCityNameHint = "City label",
-        latitudeHint = "Latitude (-90 to 90)",
-        longitudeHint = "Longitude (-180 to 180)",
-        applyCoordinates = "Apply Location",
-        prayerNotifTitle = { p -> "Time for $p Prayer" },
-        prayerNotifBody = { city -> "Prayer time has entered in $city." },
-        prePrayerNotifTitle = { m, p -> "$m minutes until $p" },
-        prePrayerNotifBody = { city -> "Prepare for prayer in $city." },
-        dhikrNotifTitle = "Moment of Dhikr",
-        dhikrNotifAction = "Open Azkar",
-        dhikrNotifRepeat = { n -> "Repeat ×$n" },
-        widgetNextPrefix = "Next",
-        widgetHadithBadge = "Hadith",
-        widgetDhikrBadge = "Dhikr"
-    )
+    private object EnglishStrings : AppStrings {
+        override val appName = "Muslim Hub"
+        override val langToggleLabel = "عربي"
+        override val navPrayer = "Prayer"
+        override val navAzkhar = "Azkhar"
+        override val navHadith = "Hadith"
+        override val navQiblah = "Qiblah"
+        override val navTasbih = "Tasbih"
+        override val nextPrayerLabel = "Next Prayer"
+        override val remainingLabel = "Time remaining"
+        override val todayLabel = "Today"
+        override val prayerScheduleTitle = "Prayer Times"
+        override val setLocationTitle = "Set your location"
+        override val setLocationBody = "Detect GPS or pick your city for accurate local prayer times and Qiblah direction."
+        override val useGps = "Use GPS"
+        override val chooseCity = "Choose City"
+        override val locatingMsg = "Detecting location..."
+        override val gpsSuccessToast = "Location updated"
+        override val gpsDisabledError = "Location services are turned off. Enable GPS or choose a city."
+        override val gpsFailedError = "Could not detect GPS location. Please choose a city."
+        override val morningAzkarShortcut = "Morning Azkhar"
+        override val eveningAzkarShortcut = "Evening Azkhar"
+        override val dailyHadithTitle = "Prophetic Hadith"
+        override val readExplanation = "Read Explanation"
+        override val quickTools = "Quick Worship Tools"
+        override val openQiblah = "Qiblah Compass"
+        override val openTasbih = "Tasbih Counter"
+        override val settingsTooltip = "Settings"
+        override val darkModeTooltip = "Toggle Dark Mode"
+        override val adhanPlayingBanner = "Adhan is playing"
+        override val stopAdhan = "Stop"
+        override val reminderEnabledToast = "reminder enabled"
+        override val reminderDisabledToast = "reminder muted"
+        override val azkarTitle = "Hisn al-Muslim Azkhar"
+        override val azkarSearchHint = "Search chapters or Arabic / English adhkar..."
+        override val dailyEssentials = "Daily Essentials"
+        override val allChapters = "All Chapters"
+        override val favoritesTitle = "Favorites"
+        override val noFavoritesYet = "Tap the heart on any dhikr to save it here."
+        override val completedBadge = "Done"
+        override val resetProgress = "Reset"
+        override val resetDone = "Chapter counters reset"
+        override val transliterationLabel = "Transliteration"
+        override val translationLabel = "Translation"
+        override val repeatUnit = "times"
+        override val itemsCountFormat: (Int) -> String = { n -> "$n adhkar" }
+        override val progressFormat: (Int, Int) -> String = { done, total -> "$done / $total completed" }
+        override val noAzkarMatch = "No matching adhkar chapters found."
+        override val fontDisplaySettings = "Font & Display"
+        override val quranVerseBadge = "Qur'an"
+        override val duaCollectionTitle = "Du'as from the Qur'an & Sunnah"
+        override val duaCollectionSubtitle: (Int, Int) -> String = { duas, occasions -> "$duas du'as across $occasions occasions" }
+        override val duaOccasionsHeader: (Int) -> String = { n -> "Supplications by occasion ($n)" }
+        override val duaBadge = "Du'a"
+        override val sunnahBadge = "Sunnah"
+        override val hadithLibraryTitle = "Hadith Library"
+        override val hadithSearchHint = "Search hadiths, topics, or narrators..."
+        override val offlineTab = "Offline Library"
+        override val onlineTab = "Explore Online"
+        override val bookmarksTab = "Bookmarks"
+        override val allCategories = "All"
+        override val loadMore = "Load More"
+        override val loadingOnline = "Loading authentic hadiths..."
+        override val onlineErrorMsg = "Could not connect to HadeethEnc. Offline library remains fully available."
+        override val retry = "Retry"
+        override val noBookmarksYet = "Bookmark any hadith to keep it ready offline."
+        override val noHadithsFound = "No hadiths matched your filter."
+        override val arabicTextHeader = "Arabic Text"
+        override val translationHeader = "English Translation"
+        override val explanationHeader = "Explanation (Sharh)"
+        override val explanationLangEn = "English"
+        override val explanationLangAr = "العربية"
+        override val explanationLangBoth = "Both"
+        override val benefitsHeader = "Key Benefits & Lessons"
+        override val referenceHeader = "Sources & Reference"
+        override val gradeLabel = "Grade"
+        override val sourceLabel = "Source"
+        override val shareHadith = "Share"
+        override val bookmarkSaved = "Saved to Bookmarks"
+        override val bookmarkRemoved = "Removed from Bookmarks"
+        override val saveCategoryOffline = "Save Offline"
+        override val savedOfflineFormat: (Int) -> String = { n -> "Saved Offline ($n)" }
+        override val savingOfflineFormat: (Int, Int) -> String = { cur, total -> "Saving ($cur/$total)…" }
+        override val offlineCachedBanner = "Showing offline saved list from HadeethEnc"
+        override val hadeethEncAttribution = "Source: HadeethEnc.com"
+        override val openIslamicLibraryTitle = "Islamic Library"
+        override val openIslamicLibrarySubtitle = "Books, articles & audio via IslamHouse.com"
+        override val islamicLibraryTitle = "Islamic Library"
+        override val libraryTabBooks = "Books"
+        override val libraryTabArticles = "Articles"
+        override val libraryTabAudios = "Audio"
+        override val libraryTabSaved = "Saved"
+        override val libraryLoadingMsg = "Loading from IslamHouse.com…"
+        override val libraryErrorMsg = "Could not connect to IslamHouse.com. Check your connection or view saved items."
+        override val libraryOfflineCachedBanner = "Offline mode — showing last saved list"
+        override val libraryNoSavedYet = "Bookmark any book, article, or audio to keep it ready offline."
+        override val libraryEmptyList = "No items available right now."
+        override val libraryAttachmentsHeader = "Attachments & Downloads"
+        override val libraryOpenAttachment = "Open"
+        override val libraryNoViewerApp = "No app found to open this link."
+        override val libraryAuthorLabel = "Author"
+        override val libraryTranslatorLabel = "Translator"
+        override val libraryPublisherLabel = "Publisher"
+        override val libraryOpenOnIslamHouse = "Open on IslamHouse.com"
+        override val libraryShareItem = "Share"
+        override val islamHouseAttribution = "Source: IslamHouse.com"
+        override val sectionSourcesAttribution = "Sources & Attribution"
+        override val sourcesHadeethEncDesc = "Authentic Prophetic Hadith encyclopedia & bilingual explanations"
+        override val sourcesIslamHouseDesc = "Bilingual Islamic books, articles & audio library"
+        override val sourcesKfgqpcDesc = "Uthmanic Hafs Qur'an script (King Fahd Glorious Qur'an Printing Complex)"
+        override val sourcesAdhanDesc = "Astronomical prayer time & Qiblah calculations"
+        override val clearLibraryCacheLabel = "Clear Offline Library Cache"
+        override val clearLibraryCacheSubFormat: (String) -> String = { size -> "HadeethEnc & IslamHouse cached data ($size)" }
+        override val libraryCacheClearedToast = "Offline library cache cleared"
+        override val libraryCacheEmpty = "0 KB"
+        override val qiblahTitle = "Qiblah Compass"
+        override val qiblahBearingLabel = "Qiblah Bearing"
+        override val distanceToMakkahLabel = "Distance to Kaaba"
+        override val kmUnit = "km"
+        override val facingQiblah = "You are facing the Qiblah"
+        override val turnLeft = "Turn slightly left"
+        override val turnRight = "Turn slightly right"
+        override val calibrateCompass = "Calibrate"
+        override val calibrateTitle = "Calibrate Compass"
+        override val calibrateBody = "Move your phone slowly in a figure-8 motion away from metal objects or magnetic cases for best accuracy."
+        override val gotIt = "Got it"
+        override val sensorAccuracyHigh = "High accuracy"
+        override val sensorAccuracyMedium = "Medium accuracy"
+        override val sensorAccuracyLow = "Low accuracy — calibrate"
+        override val noMagnetometerWarning = "No compass sensor detected on this device. Use the Qiblah bearing above with true north."
+        override val cardinalN = "N"
+        override val cardinalE = "E"
+        override val cardinalS = "S"
+        override val cardinalW = "W"
+        override val tasbihTitle = "Tasbih Counter"
+        override val tasbihFatimahLabel = "Tasbih Fatimah (33-33-34)"
+        override val randomDhikrModeLabel = "Random Dhikr"
+        override val tapToShuffleHint = "Tap to count & next dhikr"
+        override val addCustomDhikr = "Custom"
+        override val customArabicHint = "Arabic text (e.g. سُبْحَانَ اللَّهِ)"
+        override val customTranslitHint = "Transliteration (optional)"
+        override val customTranslationHint = "English meaning (optional)"
+        override val customTargetHint = "Target count (0 = unlimited)"
+        override val save = "Save"
+        override val cancel = "Cancel"
+        override val reset = "Reset"
+        override val undo = "Undo"
+        override val countResetSnackbar = "Counter reset"
+        override val targetLabel = "Target"
+        override val unlimitedLabel = "Free"
+        override val todayTotalLabel = "Today"
+        override val lifetimeTotalLabel = "All-time"
+        override val tapToCount = "Tap to count"
+        override val hapticLabel = "Haptic"
+        override val deleteCustomPreset = "Delete"
+        override val settingsTitle = "Settings"
+        override val sectionLanguageAppearance = "Language & Appearance"
+        override val appLanguageLabel = "App Language"
+        override val englishOption = "English"
+        override val arabicOption = "العربية"
+        override val themeModeLabel = "Theme"
+        override val themeSystem = "System"
+        override val themeLight = "Light"
+        override val themeDark = "Dark"
+        override val sectionTypographyAccessibility = "Fonts & Accessibility"
+        override val arabicFontTypeLabel = "Arabic Text Font"
+        override val arabicFontSizeLabel = "Azkhar & Hadith Arabic Size"
+        override val arabicBoldLabel = "Bold Arabic Text"
+        override val uiFontSizeLabel = "Interface & Translation Size"
+        override val uiBoldLabel = "Bold Interface Text"
+        override val controlStyleLabel = "Button Control Style"
+        override val sectionQuranInAzkar = "Qur'an Verses in Azkhar"
+        override val useCustomQuranSettingsLabel = "Dedicated Qur'an Typography"
+        override val useCustomQuranSettingsSub = "Use separate Mushaf font, size, bold, and Tajweed colors for Qur'an verses in Azkhar"
+        override val quranFontTypeLabel = "Qur'an Mushaf Font"
+        override val quranFontSizeLabel = "Qur'an Font Size"
+        override val quranBoldLabel = "Bold Qur'an Text"
+        override val quranTajweedColoredLabel = "Colored Tajweed Letters"
+        override val quranTajweedColoredSub = "Highlight Madd, Ghunnah, Qalqalah, Tafkheem & silent letters"
+        override val tajweedLegendTitle = "Tajweed Color Guide"
+        override val lightQuranCardsLabel = "Keep Qur'an Cards Light in Dark Mode"
+        override val lightQuranCardsSub = "Warm paper surface for Qur'an cards while UI stays dark"
+        override val mushafFrameLabel = "Classic Mushaf Border Frame"
+        override val mushafFrameSub = "Subtle double-ruled border around Qur'an passages"
+        override val fontPreviewLabel = "Live Preview"
+        override val decreaseFontDesc = "Decrease font size"
+        override val increaseFontDesc = "Increase font size"
+        override val showTransliterationLabel = "Show Transliteration in Azkhar"
+        override val showTranslationInAzkarLabel = "Show Translation in Azkhar"
+        override val sectionLocationPrayer = "Location & Prayer Calculation"
+        override val currentLocationLabel = "Location"
+        override val detectGpsButton = "Detect GPS"
+        override val pickCityButton = "Choose City"
+        override val calcMethodLabel = "Calculation Method"
+        override val asrMadhabLabel = "Asr Juristic Method"
+        override val highLatLabel = "High Latitude Rule"
+        override val manualAdjustmentsLabel = "Manual Minute Adjustments"
+        override val manualAdjustmentsSubtitle = "Fine-tune individual prayer times (-30 to +30 min)"
+        override val minutesUnit = "min"
+        override val sectionPrayerRemindersAdhan = "Prayer Reminders & Adhan"
+        override val prayerRemindersMaster = "Prayer Reminders"
+        override val prayerRemindersSubtitle = "Notify when prayer times enter"
+        override val prePrayerReminderLabel = "Pre-Prayer Reminder"
+        override val prePrayerOff = "Off"
+        override val prePrayerMinFormat: (Int) -> String = { m -> "$m min before" }
+        override val enableAdhanAudio = "Play Adhan Audio"
+        override val enableAdhanAudioSub = "Play selected muezzin Adhan at prayer time. Press a volume button to silence it."
+        override val adhanSetupRequiredSub = "Set your location first to enable Adhan audio."
+        override val adhanSettingsShortcut = "Adhan & reminder settings"
+        override val adhanStatusOn = "Adhan audio: On"
+        override val adhanStatusOff = "Adhan audio: Off"
+        override val useFajrAdhanLabel = "Special Fajr Adhan"
+        override val useFajrAdhanSub = "Includes 'As-Salatu Khayrun min an-Nawm' for Fajr"
+        override val adhanLibraryTitle = "Adhan Audio Library"
+        override val selectedAdhanPrefix = "Selected"
+        override val testPrayerReminder = "Test Prayer & Adhan"
+        override val sectionDhikrReminders = "Dhikr Reminders"
+        override val dhikrRemindersMaster = "Periodic Dhikr Reminders"
+        override val dhikrRemindersSubtitle = "Receive calm remembrance notifications"
+        override val dhikrFrequencyLabel = "Reminder Frequency"
+        override val quietHoursLabel = "Quiet Hours"
+        override val quietHoursSubtitle = "Pause dhikr notifications during sleep hours"
+        override val quietFromLabel = "Start"
+        override val quietToLabel = "End"
+        override val testDhikrReminder = "Send Test Dhikr"
+        override val sectionPermissions = "Permissions & Reliability"
+        override val notifPermissionLabel = "Notifications"
+        override val exactAlarmPermissionLabel = "Exact Prayer Alarms"
+        override val locationPermissionLabel = "GPS Location Access"
+        override val statusGranted = "Enabled"
+        override val statusNeeded = "Needed"
+        override val grantAction = "Enable"
+        override val previewPlay = "Preview"
+        override val previewStop = "Stop"
+        override val adhanFilterAll = "All"
+        override val adhanFilterRegular = "Regular"
+        override val adhanFilterFajr = "Fajr"
+        override val adhanFilterMakkiMadani = "Makki & Madani"
+        override val adhanFilterEgyptian = "Egyptian"
+        override val adhanFilterDownloaded = "Downloaded"
+        override val adhanDownload = "Download"
+        override val adhanDownloading = "Downloading…"
+        override val adhanDownloadedBadge = "Downloaded"
+        override val adhanBundledBadge = "Built-in"
+        override val adhanActiveFajrBadge = "Active for Fajr"
+        override val adhanActiveRegularBadge = "Active"
+        override val adhanDeleteDownloaded = "Remove download"
+        override val cityPickerTitle = "Select City"
+        override val citySearchHint = "Search city or country..."
+        override val customCoordinatesTitle = "Enter Coordinates Manually"
+        override val customCityNameHint = "City label"
+        override val latitudeHint = "Latitude (-90 to 90)"
+        override val longitudeHint = "Longitude (-180 to 180)"
+        override val applyCoordinates = "Apply Location"
+        override val prayerNotifTitle: (String) -> String = { p -> "Time for $p Prayer" }
+        override val prayerNotifBody: (String) -> String = { city -> "Prayer time has entered in $city." }
+        override val prePrayerNotifTitle: (Int, String) -> String = { m, p -> "$m minutes until $p" }
+        override val prePrayerNotifBody: (String) -> String = { city -> "Prepare for prayer in $city." }
+        override val dhikrNotifTitle = "Moment of Dhikr"
+        override val dhikrNotifAction = "Open Azkar"
+        override val dhikrNotifRepeat: (Int) -> String = { n -> "Repeat ×$n" }
+        override val widgetNextPrefix = "Next"
+        override val widgetHadithBadge = "Hadith"
+        override val widgetDhikrBadge = "Dhikr"
+    }
 
-    val arabic = AppStrings(
-        appName = "مسلم هب",
-        langToggleLabel = "English",
-        navPrayer = "الصلاة",
-        navAzkhar = "الأذكار",
-        navHadith = "الحديث",
-        navQiblah = "القبلة",
-        navTasbih = "المسبحة",
-        nextPrayerLabel = "الصلاة القادمة",
-        remainingLabel = "الوقت المتبقي",
-        todayLabel = "اليوم",
-        prayerScheduleTitle = "مواقيت الصلاة",
-        setLocationTitle = "حدد موقعك",
-        setLocationBody = "فعّل الموقع الجغرافي أو اختر مدينتك لحساب المواقيت واتجاه القبلة بدقة.",
-        useGps = "تحديد تلقائي",
-        chooseCity = "اختر مدينة",
-        locatingMsg = "جارٍ تحديد الموقع...",
-        gpsSuccessToast = "تم تحديث الموقع بنجاح",
-        gpsDisabledError = "خدمات الموقع متوقفة. فعّل GPS أو اختر مدينة.",
-        gpsFailedError = "تعذر تحديد الموقع تلقائياً. يرجى اختيار المدينة.",
-        morningAzkarShortcut = "أذكار الصباح",
-        eveningAzkarShortcut = "أذكار المساء",
-        dailyHadithTitle = "حديث نبوي",
-        readExplanation = "اقرأ الشرح",
-        quickTools = "أدوات العبادة السريعة",
-        openQiblah = "بوصلة القبلة",
-        openTasbih = "المسبحة الإلكترونية",
-        settingsTooltip = "الإعدادات",
-        darkModeTooltip = "تبديل المظهر الداكن",
-        adhanPlayingBanner = "الأذان قيد التشغيل",
-        stopAdhan = "إيقاف",
-        reminderEnabledToast = "تم تفعيل التنبيه",
-        reminderDisabledToast = "تم كتم التنبيه",
-        azkarTitle = "أذكار حصن المسلم",
-        azkarSearchHint = "ابحث في الأبواب أو نصوص الأذكار...",
-        dailyEssentials = "أذكار يومية أساسية",
-        allChapters = "جميع الأبواب",
-        favoritesTitle = "المفضلة",
-        noFavoritesYet = "اضغط على القلب لحفظ الذكر في المفضلة.",
-        completedBadge = "تم",
-        resetProgress = "تصفير",
-        resetDone = "تم تصفير عدادات الباب",
-        transliterationLabel = "النطق بالحروف اللاتينية",
-        translationLabel = "الترجمة الإنجليزية",
-        repeatUnit = "مرات",
-        itemsCountFormat = { n -> "$n ذكر" },
-        progressFormat = { done, total -> "أُتمّ $done من $total" },
-        noAzkarMatch = "لا توجد أذكار مطابقة للبحث.",
-        fontDisplaySettings = "الخط والعرض",
-        quranVerseBadge = "قرآن كريم",
-        duaCollectionTitle = "أدعية من الكتاب والسنة",
-        duaCollectionSubtitle = { duas, occasions -> "$duas دعاء في $occasions باباً" },
-        duaOccasionsHeader = { n -> "أدعية حسب المناسبة ($n)" },
-        duaBadge = "دعاء",
-        sunnahBadge = "سنة",
-        hadithLibraryTitle = "مكتبة الأحاديث",
-        hadithSearchHint = "ابحث في الأحاديث أو الشرح أو الراوي...",
-        offlineTab = "المكتبة المحفوظة",
-        onlineTab = "استكشاف أونلاين",
-        bookmarksTab = "المحفوظات",
-        allCategories = "الكل",
-        loadMore = "عرض المزيد",
-        loadingOnline = "جارٍ تحميل الأحاديث الموثقة...",
-        onlineErrorMsg = "تعذر الاتصال بموسوعة الحديث. المكتبة المحفوظة تعمل بالكامل بدون إنترنت.",
-        retry = "إعادة المحاولة",
-        noBookmarksYet = "احفظ أي حديث للرجوع إليه دون اتصال.",
-        noHadithsFound = "لا توجد أحاديث مطابقة.",
-        arabicTextHeader = "نص الحديث",
-        translationHeader = "الترجمة الإنجليزية",
-        explanationHeader = "الشرح والفوائد",
-        explanationLangEn = "English",
-        explanationLangAr = "العربية",
-        explanationLangBoth = "كلاهما",
-        benefitsHeader = "فوائد مستنبطة من الحديث",
-        referenceHeader = "التخريج والمصادر",
-        gradeLabel = "الدرجة",
-        sourceLabel = "الراوي / المصدر",
-        shareHadith = "مشاركة",
-        bookmarkSaved = "تم الحفظ في المحفوظات",
-        bookmarkRemoved = "تمت الإزالة من المحفوظات",
-        saveCategoryOffline = "حفظ بدون إنترنت",
-        savedOfflineFormat = { n -> "محفوظ بدون إنترنت ($n)" },
-        savingOfflineFormat = { cur, total -> "جارٍ الحفظ ($cur/$total)…" },
-        offlineCachedBanner = "عرض القائمة المحفوظة محلياً من موسوعة الحديث",
-        hadeethEncAttribution = "المصدر: HadeethEnc.com",
-        openIslamicLibraryTitle = "المكتبة الإسلامية",
-        openIslamicLibrarySubtitle = "كتب ومقالات وصوتيات من IslamHouse.com",
-        islamicLibraryTitle = "المكتبة الإسلامية",
-        libraryTabBooks = "الكتب",
-        libraryTabArticles = "المقالات",
-        libraryTabAudios = "الصوتيات",
-        libraryTabSaved = "المحفوظات",
-        libraryLoadingMsg = "جارٍ التحميل من IslamHouse.com…",
-        libraryErrorMsg = "تعذر الاتصال بموقع IslamHouse.com. تحقق من الاتصال أو تصفح المحفوظات.",
-        libraryOfflineCachedBanner = "وضع عدم الاتصال — عرض آخر قائمة محفوظة",
-        libraryNoSavedYet = "احفظ أي كتاب أو مقال أو مادة صوتية للرجوع إليها لاحقاً.",
-        libraryEmptyList = "لا توجد مواد متاحة حالياً.",
-        libraryAttachmentsHeader = "المرفقات والتحميل",
-        libraryOpenAttachment = "فتح",
-        libraryNoViewerApp = "لا يوجد تطبيق مناسب لفتح هذا الرابط.",
-        libraryAuthorLabel = "المؤلف",
-        libraryTranslatorLabel = "المترجم",
-        libraryPublisherLabel = "الناشر",
-        libraryOpenOnIslamHouse = "فتح الصفحة على IslamHouse.com",
-        libraryShareItem = "مشاركة",
-        islamHouseAttribution = "المصدر: IslamHouse.com",
-        sectionSourcesAttribution = "المصادر وحقوق النسب",
-        sourcesHadeethEncDesc = "موسوعة الأحاديث النبوية وشروحها المترجمة",
-        sourcesIslamHouseDesc = "مكتبة الكتب والمقالات والصوتيات الإسلامية متعددة اللغات",
-        sourcesKfgqpcDesc = "خط مصحف حفص العثماني (مجمع الملك فهد لطباعة المصحف الشريف)",
-        sourcesAdhanDesc = "الحسابات الفلكية لمواقيت الصلاة واتجاه القبلة",
-        clearLibraryCacheLabel = "مسح ذاكرة المكتبة المحفوظة",
-        clearLibraryCacheSubFormat = { size -> "البيانات المخزنة من HadeethEnc و IslamHouse ($size)" },
-        libraryCacheClearedToast = "تم مسح ذاكرة المكتبة المحفوظة",
-        libraryCacheEmpty = "0 ك.ب",
-        qiblahTitle = "بوصلة القبلة",
-        qiblahBearingLabel = "زاوية القبلة",
-        distanceToMakkahLabel = "المسافة إلى الكعبة",
-        kmUnit = "كم",
-        facingQiblah = "أنت تتجه نحو القبلة الآن",
-        turnLeft = "استدر قليلاً لليسار",
-        turnRight = "استدر قليلاً لليمين",
-        calibrateCompass = "معايرة",
-        calibrateTitle = "معايرة البوصلة",
-        calibrateBody = "حرّك الهاتف ببطء على شكل رقم 8 بعيداً عن المعادن والمغناطيس للحصول على أدق قراءة.",
-        gotIt = "حسناً",
-        sensorAccuracyHigh = "دقة عالية",
-        sensorAccuracyMedium = "دقة متوسطة",
-        sensorAccuracyLow = "دقة منخفضة — يُنصح بالمعايرة",
-        noMagnetometerWarning = "لا يوجد حساس بوصلة في هذا الجهاز. استخدم زاوية القبلة أعلاه مع الشمال الحقيقي.",
-        cardinalN = "ش",
-        cardinalE = "ق",
-        cardinalS = "ج",
-        cardinalW = "غ",
-        tasbihTitle = "المسبحة الإلكترونية",
-        tasbihFatimahLabel = "تسبيح فاطمة (٣٣-٣٣-٣٤)",
-        randomDhikrModeLabel = "ذكر عشوائي",
-        tapToShuffleHint = "اضغط للتسبيح والذكر التالي",
-        addCustomDhikr = "إضافة ذكر",
-        customArabicHint = "نص الذكر (مثل: سُبْحَانَ اللَّهِ)",
-        customTranslitHint = "النطق اللاتيني (اختياري)",
-        customTranslationHint = "المعنى بالإنجليزية (اختياري)",
-        customTargetHint = "الهدف (0 = مفتوح)",
-        save = "حفظ",
-        cancel = "إلغاء",
-        reset = "تصفير",
-        undo = "تراجع",
-        countResetSnackbar = "تم تصفير العداد",
-        targetLabel = "الهدف",
-        unlimitedLabel = "مفتوح",
-        todayTotalLabel = "تسبيحات اليوم",
-        lifetimeTotalLabel = "الإجمالي الكلي",
-        tapToCount = "اضغط للتسبيح",
-        hapticLabel = "اهتزاز",
-        deleteCustomPreset = "حذف",
-        settingsTitle = "الإعدادات",
-        sectionLanguageAppearance = "اللغة والمظهر",
-        appLanguageLabel = "لغة التطبيق",
-        englishOption = "English",
-        arabicOption = "العربية",
-        themeModeLabel = "المظهر",
-        themeSystem = "تلقائي",
-        themeLight = "نهاري",
-        themeDark = "داكن",
-        sectionTypographyAccessibility = "الخطوط وسهولة القراءة",
-        arabicFontTypeLabel = "نوع الخط العربي",
-        arabicFontSizeLabel = "حجم خط الأذكار والحديث",
-        arabicBoldLabel = "خط عربي عريض (Bold)",
-        uiFontSizeLabel = "حجم خط الواجهة والترجمة",
-        uiBoldLabel = "خط واجهة عريض (Bold)",
-        controlStyleLabel = "أسلوب أزرار التحكم",
-        sectionQuranInAzkar = "إعدادات آيات القرآن في الأذكار",
-        useCustomQuranSettingsLabel = "تخصيص خط للآيات القرآنية",
-        useCustomQuranSettingsSub = "تطبيق خط المصحف وحجمه والخط العريض وألوان التجويد على الآيات في الأذكار",
-        quranFontTypeLabel = "نوع خط المصحف",
-        quranFontSizeLabel = "حجم خط القرآن",
-        quranBoldLabel = "خط قرآن عريض (Bold)",
-        quranTajweedColoredLabel = "تلوين أحرف أحكام التجويد",
-        quranTajweedColoredSub = "تمييز أحكام المدّ والغُنّة والقلقلة والتفخيم والإدغام بالألوان",
-        tajweedLegendTitle = "دليل ألوان التجويد",
-        lightQuranCardsLabel = "إبقاء بطاقات القرآن فاتحة في الوضع الليلي",
-        lightQuranCardsSub = "خلفية ورقية فاتحة مريحة للآيات بينما تبقى الواجهة داكنة",
-        mushafFrameLabel = "إطار المصحف المزدوج",
-        mushafFrameSub = "إطار زخرفي أنيق حول المقاطع القرآنية",
-        fontPreviewLabel = "معاينة فورية",
-        decreaseFontDesc = "تصغير الخط",
-        increaseFontDesc = "تكبير الخط",
-        showTransliterationLabel = "عرض النطق اللاتيني في الأذكار",
-        showTranslationInAzkarLabel = "عرض الترجمة الإنجليزية في الأذكار",
-        sectionLocationPrayer = "الموقع وحساب المواقيت",
-        currentLocationLabel = "الموقع الحالي",
-        detectGpsButton = "تحديد GPS",
-        pickCityButton = "اختيار المدينة",
-        calcMethodLabel = "طريقة الحساب",
-        asrMadhabLabel = "مذهب صلاة العصر",
-        highLatLabel = "المناطق عالية العرض",
-        manualAdjustmentsLabel = "تعديل الدقائق يدوياً",
-        manualAdjustmentsSubtitle = "تقديم أو تأخير كل صلاة (-٣٠ إلى +٣٠ دقيقة)",
-        minutesUnit = "د",
-        sectionPrayerRemindersAdhan = "تنبيهات الصلاة والأذان",
-        prayerRemindersMaster = "تفعيل تنبيهات الصلاة",
-        prayerRemindersSubtitle = "إشعار عند دخول وقت كل صلاة",
-        prePrayerReminderLabel = "تنبيه قبل الصلاة",
-        prePrayerOff = "إيقاف",
-        prePrayerMinFormat = { m -> "قبل بـ $m دقيقة" },
-        enableAdhanAudio = "تشغيل صوت الأذان",
-        enableAdhanAudioSub = "تشغيل صوت المؤذن المختار عند دخول الوقت. اضغط زر الصوت لإسكاته.",
-        adhanSetupRequiredSub = "حدّد موقعك أولاً لتفعيل صوت الأذان.",
-        adhanSettingsShortcut = "إعدادات الأذان والتنبيهات",
-        adhanStatusOn = "الأذان: مفعّل",
-        adhanStatusOff = "الأذان: متوقف",
-        useFajrAdhanLabel = "أذان الفجر الخاص",
-        useFajrAdhanSub = "يتضمن (الصلاة خير من النوم) لصلاة الفجر",
-        adhanLibraryTitle = "مكتبة الأذان",
-        selectedAdhanPrefix = "المؤذن المختار",
-        testPrayerReminder = "تجربة تنبيه الصلاة والأذان",
-        sectionDhikrReminders = "تذكير الأذكار",
-        dhikrRemindersMaster = "تفعيل تذكير الأذكار",
-        dhikrRemindersSubtitle = "إشعارات دورية بذكر الله",
-        dhikrFrequencyLabel = "تكرار التذكير",
-        quietHoursLabel = "ساعات الهدوء",
-        quietHoursSubtitle = "إيقاف تذكير الأذكار أثناء ساعات النوم",
-        quietFromLabel = "من",
-        quietToLabel = "إلى",
-        testDhikrReminder = "إرسال ذكر تجريبي الآن",
-        sectionPermissions = "الأذونات والموثوقية",
-        notifPermissionLabel = "الإشعارات",
-        exactAlarmPermissionLabel = "المنبهات الدقيقة للصلوات",
-        locationPermissionLabel = "صلاحية الموقع",
-        statusGranted = "مُفعّل",
-        statusNeeded = "مطلوب",
-        grantAction = "تفعيل",
-        previewPlay = "استماع",
-        previewStop = "إيقاف",
-        adhanFilterAll = "الكل",
-        adhanFilterRegular = "الصلوات",
-        adhanFilterFajr = "أذان الفجر",
-        adhanFilterMakkiMadani = "الحرمين",
-        adhanFilterEgyptian = "المصري",
-        adhanFilterDownloaded = "المحمّلة",
-        adhanDownload = "تحميل",
-        adhanDownloading = "جاري التحميل…",
-        adhanDownloadedBadge = "محمّل",
-        adhanBundledBadge = "مدمج",
-        adhanActiveFajrBadge = "مُختار للفجر",
-        adhanActiveRegularBadge = "مُختار",
-        adhanDeleteDownloaded = "حذف الملف المحمّل",
-        cityPickerTitle = "اختر المدينة",
-        citySearchHint = "ابحث باسم المدينة أو الدولة...",
-        customCoordinatesTitle = "إدخال الإحداثيات يدوياً",
-        customCityNameHint = "اسم المدينة",
-        latitudeHint = "خط العرض (-90 إلى 90)",
-        longitudeHint = "خط الطول (-180 إلى 180)",
-        applyCoordinates = "تطبيق الموقع",
-        prayerNotifTitle = { p -> "حان الآن وقت صلاة $p" },
-        prayerNotifBody = { city -> "دخل وقت الصلاة في $city." },
-        prePrayerNotifTitle = { m, p -> "بقي $m دقيقة على صلاة $p" },
-        prePrayerNotifBody = { city -> "استعد للصلاة في $city." },
-        dhikrNotifTitle = "اذكر الله",
-        dhikrNotifAction = "افتح الأذكار",
-        dhikrNotifRepeat = { n -> "التكرار ×$n" },
-        widgetNextPrefix = "القادمة",
-        widgetHadithBadge = "حديث",
-        widgetDhikrBadge = "ذكر"
-    )
+    val english: AppStrings = EnglishStrings
+    private object ArabicStrings : AppStrings {
+        override val appName = "مسلم هب"
+        override val langToggleLabel = "English"
+        override val navPrayer = "الصلاة"
+        override val navAzkhar = "الأذكار"
+        override val navHadith = "الحديث"
+        override val navQiblah = "القبلة"
+        override val navTasbih = "المسبحة"
+        override val nextPrayerLabel = "الصلاة القادمة"
+        override val remainingLabel = "الوقت المتبقي"
+        override val todayLabel = "اليوم"
+        override val prayerScheduleTitle = "مواقيت الصلاة"
+        override val setLocationTitle = "حدد موقعك"
+        override val setLocationBody = "فعّل الموقع الجغرافي أو اختر مدينتك لحساب المواقيت واتجاه القبلة بدقة."
+        override val useGps = "تحديد تلقائي"
+        override val chooseCity = "اختر مدينة"
+        override val locatingMsg = "جارٍ تحديد الموقع..."
+        override val gpsSuccessToast = "تم تحديث الموقع بنجاح"
+        override val gpsDisabledError = "خدمات الموقع متوقفة. فعّل GPS أو اختر مدينة."
+        override val gpsFailedError = "تعذر تحديد الموقع تلقائياً. يرجى اختيار المدينة."
+        override val morningAzkarShortcut = "أذكار الصباح"
+        override val eveningAzkarShortcut = "أذكار المساء"
+        override val dailyHadithTitle = "حديث نبوي"
+        override val readExplanation = "اقرأ الشرح"
+        override val quickTools = "أدوات العبادة السريعة"
+        override val openQiblah = "بوصلة القبلة"
+        override val openTasbih = "المسبحة الإلكترونية"
+        override val settingsTooltip = "الإعدادات"
+        override val darkModeTooltip = "تبديل المظهر الداكن"
+        override val adhanPlayingBanner = "الأذان قيد التشغيل"
+        override val stopAdhan = "إيقاف"
+        override val reminderEnabledToast = "تم تفعيل التنبيه"
+        override val reminderDisabledToast = "تم كتم التنبيه"
+        override val azkarTitle = "أذكار حصن المسلم"
+        override val azkarSearchHint = "ابحث في الأبواب أو نصوص الأذكار..."
+        override val dailyEssentials = "أذكار يومية أساسية"
+        override val allChapters = "جميع الأبواب"
+        override val favoritesTitle = "المفضلة"
+        override val noFavoritesYet = "اضغط على القلب لحفظ الذكر في المفضلة."
+        override val completedBadge = "تم"
+        override val resetProgress = "تصفير"
+        override val resetDone = "تم تصفير عدادات الباب"
+        override val transliterationLabel = "النطق بالحروف اللاتينية"
+        override val translationLabel = "الترجمة الإنجليزية"
+        override val repeatUnit = "مرات"
+        override val itemsCountFormat: (Int) -> String = { n -> "$n ذكر" }
+        override val progressFormat: (Int, Int) -> String = { done, total -> "أُتمّ $done من $total" }
+        override val noAzkarMatch = "لا توجد أذكار مطابقة للبحث."
+        override val fontDisplaySettings = "الخط والعرض"
+        override val quranVerseBadge = "قرآن كريم"
+        override val duaCollectionTitle = "أدعية من الكتاب والسنة"
+        override val duaCollectionSubtitle: (Int, Int) -> String = { duas, occasions -> "$duas دعاء في $occasions باباً" }
+        override val duaOccasionsHeader: (Int) -> String = { n -> "أدعية حسب المناسبة ($n)" }
+        override val duaBadge = "دعاء"
+        override val sunnahBadge = "سنة"
+        override val hadithLibraryTitle = "مكتبة الأحاديث"
+        override val hadithSearchHint = "ابحث في الأحاديث أو الشرح أو الراوي..."
+        override val offlineTab = "المكتبة المحفوظة"
+        override val onlineTab = "استكشاف أونلاين"
+        override val bookmarksTab = "المحفوظات"
+        override val allCategories = "الكل"
+        override val loadMore = "عرض المزيد"
+        override val loadingOnline = "جارٍ تحميل الأحاديث الموثقة..."
+        override val onlineErrorMsg = "تعذر الاتصال بموسوعة الحديث. المكتبة المحفوظة تعمل بالكامل بدون إنترنت."
+        override val retry = "إعادة المحاولة"
+        override val noBookmarksYet = "احفظ أي حديث للرجوع إليه دون اتصال."
+        override val noHadithsFound = "لا توجد أحاديث مطابقة."
+        override val arabicTextHeader = "نص الحديث"
+        override val translationHeader = "الترجمة الإنجليزية"
+        override val explanationHeader = "الشرح والفوائد"
+        override val explanationLangEn = "English"
+        override val explanationLangAr = "العربية"
+        override val explanationLangBoth = "كلاهما"
+        override val benefitsHeader = "فوائد مستنبطة من الحديث"
+        override val referenceHeader = "التخريج والمصادر"
+        override val gradeLabel = "الدرجة"
+        override val sourceLabel = "الراوي / المصدر"
+        override val shareHadith = "مشاركة"
+        override val bookmarkSaved = "تم الحفظ في المحفوظات"
+        override val bookmarkRemoved = "تمت الإزالة من المحفوظات"
+        override val saveCategoryOffline = "حفظ بدون إنترنت"
+        override val savedOfflineFormat: (Int) -> String = { n -> "محفوظ بدون إنترنت ($n)" }
+        override val savingOfflineFormat: (Int, Int) -> String = { cur, total -> "جارٍ الحفظ ($cur/$total)…" }
+        override val offlineCachedBanner = "عرض القائمة المحفوظة محلياً من موسوعة الحديث"
+        override val hadeethEncAttribution = "المصدر: HadeethEnc.com"
+        override val openIslamicLibraryTitle = "المكتبة الإسلامية"
+        override val openIslamicLibrarySubtitle = "كتب ومقالات وصوتيات من IslamHouse.com"
+        override val islamicLibraryTitle = "المكتبة الإسلامية"
+        override val libraryTabBooks = "الكتب"
+        override val libraryTabArticles = "المقالات"
+        override val libraryTabAudios = "الصوتيات"
+        override val libraryTabSaved = "المحفوظات"
+        override val libraryLoadingMsg = "جارٍ التحميل من IslamHouse.com…"
+        override val libraryErrorMsg = "تعذر الاتصال بموقع IslamHouse.com. تحقق من الاتصال أو تصفح المحفوظات."
+        override val libraryOfflineCachedBanner = "وضع عدم الاتصال — عرض آخر قائمة محفوظة"
+        override val libraryNoSavedYet = "احفظ أي كتاب أو مقال أو مادة صوتية للرجوع إليها لاحقاً."
+        override val libraryEmptyList = "لا توجد مواد متاحة حالياً."
+        override val libraryAttachmentsHeader = "المرفقات والتحميل"
+        override val libraryOpenAttachment = "فتح"
+        override val libraryNoViewerApp = "لا يوجد تطبيق مناسب لفتح هذا الرابط."
+        override val libraryAuthorLabel = "المؤلف"
+        override val libraryTranslatorLabel = "المترجم"
+        override val libraryPublisherLabel = "الناشر"
+        override val libraryOpenOnIslamHouse = "فتح الصفحة على IslamHouse.com"
+        override val libraryShareItem = "مشاركة"
+        override val islamHouseAttribution = "المصدر: IslamHouse.com"
+        override val sectionSourcesAttribution = "المصادر وحقوق النسب"
+        override val sourcesHadeethEncDesc = "موسوعة الأحاديث النبوية وشروحها المترجمة"
+        override val sourcesIslamHouseDesc = "مكتبة الكتب والمقالات والصوتيات الإسلامية متعددة اللغات"
+        override val sourcesKfgqpcDesc = "خط مصحف حفص العثماني (مجمع الملك فهد لطباعة المصحف الشريف)"
+        override val sourcesAdhanDesc = "الحسابات الفلكية لمواقيت الصلاة واتجاه القبلة"
+        override val clearLibraryCacheLabel = "مسح ذاكرة المكتبة المحفوظة"
+        override val clearLibraryCacheSubFormat: (String) -> String = { size -> "البيانات المخزنة من HadeethEnc و IslamHouse ($size)" }
+        override val libraryCacheClearedToast = "تم مسح ذاكرة المكتبة المحفوظة"
+        override val libraryCacheEmpty = "0 ك.ب"
+        override val qiblahTitle = "بوصلة القبلة"
+        override val qiblahBearingLabel = "زاوية القبلة"
+        override val distanceToMakkahLabel = "المسافة إلى الكعبة"
+        override val kmUnit = "كم"
+        override val facingQiblah = "أنت تتجه نحو القبلة الآن"
+        override val turnLeft = "استدر قليلاً لليسار"
+        override val turnRight = "استدر قليلاً لليمين"
+        override val calibrateCompass = "معايرة"
+        override val calibrateTitle = "معايرة البوصلة"
+        override val calibrateBody = "حرّك الهاتف ببطء على شكل رقم 8 بعيداً عن المعادن والمغناطيس للحصول على أدق قراءة."
+        override val gotIt = "حسناً"
+        override val sensorAccuracyHigh = "دقة عالية"
+        override val sensorAccuracyMedium = "دقة متوسطة"
+        override val sensorAccuracyLow = "دقة منخفضة — يُنصح بالمعايرة"
+        override val noMagnetometerWarning = "لا يوجد حساس بوصلة في هذا الجهاز. استخدم زاوية القبلة أعلاه مع الشمال الحقيقي."
+        override val cardinalN = "ش"
+        override val cardinalE = "ق"
+        override val cardinalS = "ج"
+        override val cardinalW = "غ"
+        override val tasbihTitle = "المسبحة الإلكترونية"
+        override val tasbihFatimahLabel = "تسبيح فاطمة (٣٣-٣٣-٣٤)"
+        override val randomDhikrModeLabel = "ذكر عشوائي"
+        override val tapToShuffleHint = "اضغط للتسبيح والذكر التالي"
+        override val addCustomDhikr = "إضافة ذكر"
+        override val customArabicHint = "نص الذكر (مثل: سُبْحَانَ اللَّهِ)"
+        override val customTranslitHint = "النطق اللاتيني (اختياري)"
+        override val customTranslationHint = "المعنى بالإنجليزية (اختياري)"
+        override val customTargetHint = "الهدف (0 = مفتوح)"
+        override val save = "حفظ"
+        override val cancel = "إلغاء"
+        override val reset = "تصفير"
+        override val undo = "تراجع"
+        override val countResetSnackbar = "تم تصفير العداد"
+        override val targetLabel = "الهدف"
+        override val unlimitedLabel = "مفتوح"
+        override val todayTotalLabel = "تسبيحات اليوم"
+        override val lifetimeTotalLabel = "الإجمالي الكلي"
+        override val tapToCount = "اضغط للتسبيح"
+        override val hapticLabel = "اهتزاز"
+        override val deleteCustomPreset = "حذف"
+        override val settingsTitle = "الإعدادات"
+        override val sectionLanguageAppearance = "اللغة والمظهر"
+        override val appLanguageLabel = "لغة التطبيق"
+        override val englishOption = "English"
+        override val arabicOption = "العربية"
+        override val themeModeLabel = "المظهر"
+        override val themeSystem = "تلقائي"
+        override val themeLight = "نهاري"
+        override val themeDark = "داكن"
+        override val sectionTypographyAccessibility = "الخطوط وسهولة القراءة"
+        override val arabicFontTypeLabel = "نوع الخط العربي"
+        override val arabicFontSizeLabel = "حجم خط الأذكار والحديث"
+        override val arabicBoldLabel = "خط عربي عريض (Bold)"
+        override val uiFontSizeLabel = "حجم خط الواجهة والترجمة"
+        override val uiBoldLabel = "خط واجهة عريض (Bold)"
+        override val controlStyleLabel = "أسلوب أزرار التحكم"
+        override val sectionQuranInAzkar = "إعدادات آيات القرآن في الأذكار"
+        override val useCustomQuranSettingsLabel = "تخصيص خط للآيات القرآنية"
+        override val useCustomQuranSettingsSub = "تطبيق خط المصحف وحجمه والخط العريض وألوان التجويد على الآيات في الأذكار"
+        override val quranFontTypeLabel = "نوع خط المصحف"
+        override val quranFontSizeLabel = "حجم خط القرآن"
+        override val quranBoldLabel = "خط قرآن عريض (Bold)"
+        override val quranTajweedColoredLabel = "تلوين أحرف أحكام التجويد"
+        override val quranTajweedColoredSub = "تمييز أحكام المدّ والغُنّة والقلقلة والتفخيم والإدغام بالألوان"
+        override val tajweedLegendTitle = "دليل ألوان التجويد"
+        override val lightQuranCardsLabel = "إبقاء بطاقات القرآن فاتحة في الوضع الليلي"
+        override val lightQuranCardsSub = "خلفية ورقية فاتحة مريحة للآيات بينما تبقى الواجهة داكنة"
+        override val mushafFrameLabel = "إطار المصحف المزدوج"
+        override val mushafFrameSub = "إطار زخرفي أنيق حول المقاطع القرآنية"
+        override val fontPreviewLabel = "معاينة فورية"
+        override val decreaseFontDesc = "تصغير الخط"
+        override val increaseFontDesc = "تكبير الخط"
+        override val showTransliterationLabel = "عرض النطق اللاتيني في الأذكار"
+        override val showTranslationInAzkarLabel = "عرض الترجمة الإنجليزية في الأذكار"
+        override val sectionLocationPrayer = "الموقع وحساب المواقيت"
+        override val currentLocationLabel = "الموقع الحالي"
+        override val detectGpsButton = "تحديد GPS"
+        override val pickCityButton = "اختيار المدينة"
+        override val calcMethodLabel = "طريقة الحساب"
+        override val asrMadhabLabel = "مذهب صلاة العصر"
+        override val highLatLabel = "المناطق عالية العرض"
+        override val manualAdjustmentsLabel = "تعديل الدقائق يدوياً"
+        override val manualAdjustmentsSubtitle = "تقديم أو تأخير كل صلاة (-٣٠ إلى +٣٠ دقيقة)"
+        override val minutesUnit = "د"
+        override val sectionPrayerRemindersAdhan = "تنبيهات الصلاة والأذان"
+        override val prayerRemindersMaster = "تفعيل تنبيهات الصلاة"
+        override val prayerRemindersSubtitle = "إشعار عند دخول وقت كل صلاة"
+        override val prePrayerReminderLabel = "تنبيه قبل الصلاة"
+        override val prePrayerOff = "إيقاف"
+        override val prePrayerMinFormat: (Int) -> String = { m -> "قبل بـ $m دقيقة" }
+        override val enableAdhanAudio = "تشغيل صوت الأذان"
+        override val enableAdhanAudioSub = "تشغيل صوت المؤذن المختار عند دخول الوقت. اضغط زر الصوت لإسكاته."
+        override val adhanSetupRequiredSub = "حدّد موقعك أولاً لتفعيل صوت الأذان."
+        override val adhanSettingsShortcut = "إعدادات الأذان والتنبيهات"
+        override val adhanStatusOn = "الأذان: مفعّل"
+        override val adhanStatusOff = "الأذان: متوقف"
+        override val useFajrAdhanLabel = "أذان الفجر الخاص"
+        override val useFajrAdhanSub = "يتضمن (الصلاة خير من النوم) لصلاة الفجر"
+        override val adhanLibraryTitle = "مكتبة الأذان"
+        override val selectedAdhanPrefix = "المؤذن المختار"
+        override val testPrayerReminder = "تجربة تنبيه الصلاة والأذان"
+        override val sectionDhikrReminders = "تذكير الأذكار"
+        override val dhikrRemindersMaster = "تفعيل تذكير الأذكار"
+        override val dhikrRemindersSubtitle = "إشعارات دورية بذكر الله"
+        override val dhikrFrequencyLabel = "تكرار التذكير"
+        override val quietHoursLabel = "ساعات الهدوء"
+        override val quietHoursSubtitle = "إيقاف تذكير الأذكار أثناء ساعات النوم"
+        override val quietFromLabel = "من"
+        override val quietToLabel = "إلى"
+        override val testDhikrReminder = "إرسال ذكر تجريبي الآن"
+        override val sectionPermissions = "الأذونات والموثوقية"
+        override val notifPermissionLabel = "الإشعارات"
+        override val exactAlarmPermissionLabel = "المنبهات الدقيقة للصلوات"
+        override val locationPermissionLabel = "صلاحية الموقع"
+        override val statusGranted = "مُفعّل"
+        override val statusNeeded = "مطلوب"
+        override val grantAction = "تفعيل"
+        override val previewPlay = "استماع"
+        override val previewStop = "إيقاف"
+        override val adhanFilterAll = "الكل"
+        override val adhanFilterRegular = "الصلوات"
+        override val adhanFilterFajr = "أذان الفجر"
+        override val adhanFilterMakkiMadani = "الحرمين"
+        override val adhanFilterEgyptian = "المصري"
+        override val adhanFilterDownloaded = "المحمّلة"
+        override val adhanDownload = "تحميل"
+        override val adhanDownloading = "جاري التحميل…"
+        override val adhanDownloadedBadge = "محمّل"
+        override val adhanBundledBadge = "مدمج"
+        override val adhanActiveFajrBadge = "مُختار للفجر"
+        override val adhanActiveRegularBadge = "مُختار"
+        override val adhanDeleteDownloaded = "حذف الملف المحمّل"
+        override val cityPickerTitle = "اختر المدينة"
+        override val citySearchHint = "ابحث باسم المدينة أو الدولة..."
+        override val customCoordinatesTitle = "إدخال الإحداثيات يدوياً"
+        override val customCityNameHint = "اسم المدينة"
+        override val latitudeHint = "خط العرض (-90 إلى 90)"
+        override val longitudeHint = "خط الطول (-180 إلى 180)"
+        override val applyCoordinates = "تطبيق الموقع"
+        override val prayerNotifTitle: (String) -> String = { p -> "حان الآن وقت صلاة $p" }
+        override val prayerNotifBody: (String) -> String = { city -> "دخل وقت الصلاة في $city." }
+        override val prePrayerNotifTitle: (Int, String) -> String = { m, p -> "بقي $m دقيقة على صلاة $p" }
+        override val prePrayerNotifBody: (String) -> String = { city -> "استعد للصلاة في $city." }
+        override val dhikrNotifTitle = "اذكر الله"
+        override val dhikrNotifAction = "افتح الأذكار"
+        override val dhikrNotifRepeat: (Int) -> String = { n -> "التكرار ×$n" }
+        override val widgetNextPrefix = "القادمة"
+        override val widgetHadithBadge = "حديث"
+        override val widgetDhikrBadge = "ذكر"
+    }
+
+    val arabic: AppStrings = ArabicStrings
 
     fun forLanguage(language: AppLanguage): AppStrings =
         if (language == AppLanguage.ARABIC) arabic else english

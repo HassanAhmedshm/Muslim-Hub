@@ -14,7 +14,7 @@
 
 **Free forever — no ads, no analytics, no accounts.**
 
-1. Download **`Muslim-Hub-v1.1.1.apk`** from the [**Latest GitHub Release**](https://github.com/HassanAhmedshm/Muslim-Hub/releases/latest).
+1. Download **`Muslim-Hub-v1.1.2.apk`** from the [**Latest GitHub Release**](https://github.com/HassanAhmedshm/Muslim-Hub/releases/latest).
 2. Open the APK on your Android 8.0+ phone (enable *Install unknown apps* for your browser or file manager if prompted).
 3. Verify the APK's **SHA-256 checksum** against the hash published in the release notes if you want to confirm file integrity.
 
