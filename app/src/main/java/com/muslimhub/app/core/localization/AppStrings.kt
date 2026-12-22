@@ -225,6 +225,11 @@ interface AppStrings {
     val useFajrAdhanLabel: String
     val useFajrAdhanSub: String
     val adhanLibraryTitle: String
+    val normalAdhanTitle: String
+    val fajrAdhanTitle: String
+    val normalAdhanLibraryTitle: String
+    val fajrAdhanLibraryTitle: String
+    val adhanOfflineError: String
     val selectedAdhanPrefix: String
     val testPrayerReminder: String
     val sectionDhikrReminders: String
@@ -493,6 +498,11 @@ object AppStringsProvider {
         override val useFajrAdhanLabel = "Special Fajr Adhan"
         override val useFajrAdhanSub = "Includes 'As-Salatu Khayrun min an-Nawm' for Fajr"
         override val adhanLibraryTitle = "Adhan Audio Library"
+        override val normalAdhanTitle = "Normal Adhan"
+        override val fajrAdhanTitle = "Fajr Adhan"
+        override val normalAdhanLibraryTitle = "Normal Adhan Library"
+        override val fajrAdhanLibraryTitle = "Fajr Adhan Library"
+        override val adhanOfflineError = "No internet connection. Connect to download this adhan."
         override val selectedAdhanPrefix = "Selected"
         override val testPrayerReminder = "Test Prayer & Adhan"
         override val sectionDhikrReminders = "Dhikr Reminders"
@@ -760,6 +770,11 @@ object AppStringsProvider {
         override val useFajrAdhanLabel = "أذان الفجر الخاص"
         override val useFajrAdhanSub = "يتضمن (الصلاة خير من النوم) لصلاة الفجر"
         override val adhanLibraryTitle = "مكتبة الأذان"
+        override val normalAdhanTitle = "الأذان العادي"
+        override val fajrAdhanTitle = "أذان الفجر"
+        override val normalAdhanLibraryTitle = "مكتبة الأذان العادي"
+        override val fajrAdhanLibraryTitle = "مكتبة أذان الفجر"
+        override val adhanOfflineError = "لا يوجد اتصال بالإنترنت. اتصل لتحميل هذا الأذان."
         override val selectedAdhanPrefix = "المؤذن المختار"
         override val testPrayerReminder = "تجربة تنبيه الصلاة والأذان"
         override val sectionDhikrReminders = "تذكير الأذكار"

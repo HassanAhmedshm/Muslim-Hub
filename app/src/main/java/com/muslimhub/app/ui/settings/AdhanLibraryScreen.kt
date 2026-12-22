@@ -70,14 +70,19 @@ import com.muslimhub.app.ui.components.ResponsiveScreenContainer
 import com.muslimhub.app.ui.icons.AppIcons
 import kotlinx.coroutines.launch
 
+private enum class AdhanCategory {
+    REGULAR, FAJR
+}
+
 private enum class AdhanFilter {
-    ALL, REGULAR, FAJR, HARAMAIN, EGYPTIAN, DOWNLOADED
+    ALL, HARAMAIN, EGYPTIAN, DOWNLOADED
 }
 
 @Composable
 fun AdhanLibraryScreen(
     container: AppContainer,
     settings: UserSettings,
+    isFajrMode: Boolean = false,
     onBack: () -> Unit
 ) {
     val vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory(container))
@@ -91,6 +96,9 @@ fun AdhanLibraryScreen(
     val loadingId by previewPlayer.loadingId.collectAsStateWithLifecycle()
     val downloadStates by AdhanDownloadManager.states.collectAsStateWithLifecycle()
 
+    var selectedCategory by remember(isFajrMode) {
+        mutableStateOf(if (isFajrMode) AdhanCategory.FAJR else AdhanCategory.REGULAR)
+    }
     var selectedFilter by remember { mutableStateOf(AdhanFilter.ALL) }
     var storageTick by remember { mutableIntStateOf(0) }
     var catalogList by remember { mutableStateOf(AdhanCatalog.getAll(context)) }
@@ -105,20 +113,25 @@ fun AdhanLibraryScreen(
         onDispose { previewPlayer.stop() }
     }
 
-    val filteredList = remember(catalogList, selectedFilter, storageTick) {
+    val categoryList = remember(catalogList, selectedCategory) {
+        when (selectedCategory) {
+            AdhanCategory.REGULAR -> catalogList.filter { !it.isFajrSpecial }
+            AdhanCategory.FAJR -> catalogList.filter { it.isFajrSpecial }
+        }
+    }
+
+    val filteredList = remember(categoryList, selectedFilter, storageTick) {
         when (selectedFilter) {
-            AdhanFilter.ALL -> catalogList
-            AdhanFilter.REGULAR -> catalogList.filter { !it.isFajrSpecial }
-            AdhanFilter.FAJR -> catalogList.filter { it.isFajrSpecial }
-            AdhanFilter.HARAMAIN -> catalogList.filter {
+            AdhanFilter.ALL -> categoryList
+            AdhanFilter.HARAMAIN -> categoryList.filter {
                 it.category == "MAKKI" || it.category == "MADANI" ||
                     it.id == "fajr_makkah" || it.id == "fajr_madinah"
             }
-            AdhanFilter.EGYPTIAN -> catalogList.filter {
+            AdhanFilter.EGYPTIAN -> categoryList.filter {
                 it.category == "EGYPTIAN" ||
                     it.id in setOf("fajr_abdulbasit", "fajr_toubar", "fajr_cairo")
             }
-            AdhanFilter.DOWNLOADED -> catalogList.filter { AdhanCatalog.isDownloaded(context, it) }
+            AdhanFilter.DOWNLOADED -> categoryList.filter { AdhanCatalog.isDownloaded(context, it) }
         }
     }
 
@@ -141,7 +154,12 @@ fun AdhanLibraryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(strings.adhanLibraryTitle) },
+                title = {
+                    Text(
+                        if (selectedCategory == AdhanCategory.FAJR) strings.fajrAdhanLibraryTitle
+                        else strings.normalAdhanLibraryTitle
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
@@ -158,16 +176,40 @@ fun AdhanLibraryScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilterChip(
+                    selected = selectedCategory == AdhanCategory.REGULAR,
+                    onClick = {
+                        selectedCategory = AdhanCategory.REGULAR
+                        selectedFilter = AdhanFilter.ALL
+                    },
+                    label = { Text(strings.adhanFilterRegular) },
+                    modifier = Modifier.weight(1f)
+                )
+                FilterChip(
+                    selected = selectedCategory == AdhanCategory.FAJR,
+                    onClick = {
+                        selectedCategory = AdhanCategory.FAJR
+                        selectedFilter = AdhanFilter.ALL
+                    },
+                    label = { Text(strings.adhanFilterFajr) },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 val filters = listOf(
                     AdhanFilter.ALL to strings.adhanFilterAll,
-                    AdhanFilter.FAJR to strings.adhanFilterFajr,
                     AdhanFilter.HARAMAIN to strings.adhanFilterMakkiMadani,
                     AdhanFilter.EGYPTIAN to strings.adhanFilterEgyptian,
-                    AdhanFilter.REGULAR to strings.adhanFilterRegular,
                     AdhanFilter.DOWNLOADED to strings.adhanFilterDownloaded
                 )
                 filters.forEach { (filter, label) ->
@@ -337,8 +379,13 @@ fun AdhanLibraryScreen(
                                     }
                                 } else if (dlState is AdhanDownloadState.Error) {
                                     Spacer(Modifier.height(6.dp))
+                                    val errorText = if (dlState.message == AdhanDownloadManager.OFFLINE_ERROR_KEY) {
+                                        strings.adhanOfflineError
+                                    } else {
+                                        dlState.message
+                                    }
                                     Text(
-                                        text = dlState.message,
+                                        text = errorText,
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.error
                                     )

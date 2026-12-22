@@ -12,6 +12,9 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 
 sealed interface AdhanDownloadState {
@@ -21,6 +24,8 @@ sealed interface AdhanDownloadState {
 }
 
 object AdhanDownloadManager {
+    const val OFFLINE_ERROR_KEY = "__OFFLINE__"
+
     private val client by lazy {
         OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
@@ -87,7 +92,11 @@ object AdhanDownloadManager {
             }
         } catch (e: Exception) {
             tmpFile.delete()
-            setState(adhan.id, AdhanDownloadState.Error(e.message ?: "Download failed"))
+            val errorMsg = when (e) {
+                is UnknownHostException, is ConnectException, is SocketTimeoutException -> OFFLINE_ERROR_KEY
+                else -> e.message ?: "Download failed"
+            }
+            setState(adhan.id, AdhanDownloadState.Error(errorMsg))
             return@withContext false
         }
     }

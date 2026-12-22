@@ -72,12 +72,14 @@ object Routes {
     const val SETTINGS = "settings"
     const val SETTINGS_PATTERN = "settings?focusAdhan={focusAdhan}"
     const val ADHAN_LIBRARY = "adhan_library"
+    const val ADHAN_LIBRARY_PATTERN = "adhan_library?type={type}"
     const val CITY_PICKER = "city_picker"
     const val ISLAMIC_LIBRARY = "islamic_library"
 
     fun azkarDetail(categoryId: Int) = "azkar/$categoryId"
     fun hadithDetail(hadithId: String) = "hadith/$hadithId"
     fun adhanSettings() = "settings?focusAdhan=true"
+    fun adhanLibrary(isFajr: Boolean) = "adhan_library?type=${if (isFajr) "fajr" else "regular"}"
 }
 
 @Composable
@@ -316,14 +318,25 @@ fun MuslimHubApp(
                             settings = settings,
                             focusAdhanSection = backStack.arguments?.getBoolean("focusAdhan") ?: false,
                             onBack = { navController.popBackStack() },
-                            onOpenAdhanLibrary = { navController.navigate(Routes.ADHAN_LIBRARY) },
+                            onOpenRegularAdhanLibrary = { navController.navigate(Routes.adhanLibrary(isFajr = false)) },
+                            onOpenFajrAdhanLibrary = { navController.navigate(Routes.adhanLibrary(isFajr = true)) },
                             onOpenCityPicker = { navController.navigate(Routes.CITY_PICKER) }
                         )
                     }
-                    composable(Routes.ADHAN_LIBRARY) {
+                    composable(
+                        route = Routes.ADHAN_LIBRARY_PATTERN,
+                        arguments = listOf(
+                            navArgument("type") {
+                                type = NavType.StringType
+                                defaultValue = "regular"
+                            }
+                        )
+                    ) { backStack ->
+                        val isFajrMode = backStack.arguments?.getString("type") == "fajr"
                         AdhanLibraryScreen(
                             container = container,
                             settings = settings,
+                            isFajrMode = isFajrMode,
                             onBack = { navController.popBackStack() }
                         )
                     }

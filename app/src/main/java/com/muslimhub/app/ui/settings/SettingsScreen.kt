@@ -123,7 +123,8 @@ fun SettingsScreen(
     settings: UserSettings,
     focusAdhanSection: Boolean = false,
     onBack: () -> Unit,
-    onOpenAdhanLibrary: () -> Unit,
+    onOpenRegularAdhanLibrary: () -> Unit,
+    onOpenFajrAdhanLibrary: () -> Unit,
     onOpenCityPicker: () -> Unit
 ) {
     val vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory(container))
@@ -582,12 +583,10 @@ fun SettingsScreen(
 
                         HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
 
-                        val adhanReady = settings.isLocationConfigured
                         SettingsSwitchRow(
                             title = strings.enableAdhanAudio,
-                            subtitle = if (adhanReady) strings.enableAdhanAudioSub else strings.adhanSetupRequiredSub,
+                            subtitle = strings.enableAdhanAudioSub,
                             checked = settings.adhanEnabled,
-                            enabled = adhanReady,
                             onCheckedChange = { vm.setAdhanEnabled(it) }
                         )
                         SettingsSwitchRow(
@@ -600,10 +599,18 @@ fun SettingsScreen(
 
                         val selectedAdhan = AdhanCatalog.findById(context, settings.selectedAdhanId)
                         SettingsNavRow(
-                            title = strings.adhanLibraryTitle,
+                            title = strings.normalAdhanTitle,
                             value = "${strings.selectedAdhanPrefix}: ${if (lang == AppLanguage.ARABIC) selectedAdhan.nameAr else selectedAdhan.nameEn}",
                             leadingIcon = AppIcons.MusicNote,
-                            onClick = onOpenAdhanLibrary
+                            onClick = onOpenRegularAdhanLibrary
+                        )
+
+                        val selectedFajrAdhan = AdhanCatalog.findById(context, settings.selectedFajrAdhanId)
+                        SettingsNavRow(
+                            title = strings.fajrAdhanTitle,
+                            value = "${strings.selectedAdhanPrefix}: ${if (lang == AppLanguage.ARABIC) selectedFajrAdhan.nameAr else selectedFajrAdhan.nameEn}",
+                            leadingIcon = AppIcons.MusicNote,
+                            onClick = onOpenFajrAdhanLibrary
                         )
 
                         Spacer(Modifier.height(8.dp))
