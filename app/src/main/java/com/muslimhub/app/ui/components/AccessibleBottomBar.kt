@@ -23,6 +23,7 @@ import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -30,7 +31,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -40,8 +48,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.abs
 import com.muslimhub.app.data.model.FontBounds
 import com.muslimhub.app.data.model.UserSettings
 
@@ -122,7 +132,8 @@ fun MuslimHubBottomBar(
     selectedRoute: String?,
     settings: UserSettings,
     onSelectTab: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    pageOffsetProvider: (() -> Float)? = null
 ) {
     val config = LocalConfiguration.current
     val systemFontScale = LocalDensity.current.fontScale
@@ -154,17 +165,75 @@ fun MuslimHubBottomBar(
             ) {
                 when (metrics.mode) {
                     BottomBarLayoutMode.SINGLE_ROW -> {
+                        val indicatorFill = MaterialTheme.colorScheme.primaryContainer
+                        val indicatorStroke = MaterialTheme.colorScheme.primary
+                        val itemGap = 4.dp
+                        val hasSlidingIndicator = pageOffsetProvider != null && tabs.isNotEmpty()
+
                         Row(
                             modifier = Modifier
                                 .widthIn(max = 960.dp)
-                                .fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                .fillMaxWidth()
+                                .then(
+                                    if (hasSlidingIndicator) {
+                                        Modifier.drawBehind {
+                                            val count = tabs.size
+                                            val gapPx = itemGap.toPx()
+                                            val totalGaps = gapPx * (count - 1)
+                                            val slotWidth = (size.width - totalGaps) / count
+                                            val rawOffset = pageOffsetProvider()
+                                                .coerceIn(0f, (count - 1).toFloat())
+                                            val visualIndex = if (layoutDirection == LayoutDirection.Rtl) {
+                                                (count - 1) - rawOffset
+                                            } else {
+                                                rawOffset
+                                            }
+                                            val left = visualIndex * (slotWidth + gapPx)
+                                            val radius = CornerRadius(14.dp.toPx(), 14.dp.toPx())
+                                            val strokeWidth = 1.5.dp.toPx()
+                                            val inset = strokeWidth / 2f
+
+                                            drawRoundRect(
+                                                color = indicatorFill,
+                                                topLeft = Offset(left, 0f),
+                                                size = Size(slotWidth, size.height),
+                                                cornerRadius = radius
+                                            )
+                                            drawRoundRect(
+                                                color = indicatorStroke,
+                                                topLeft = Offset(left + inset, inset),
+                                                size = Size(
+                                                    (slotWidth - strokeWidth).coerceAtLeast(0f),
+                                                    (size.height - strokeWidth).coerceAtLeast(0f)
+                                                ),
+                                                cornerRadius = radius,
+                                                style = Stroke(width = strokeWidth)
+                                            )
+                                        }
+                                    } else {
+                                        Modifier
+                                    }
+                                ),
+                            horizontalArrangement = Arrangement.spacedBy(itemGap),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            tabs.forEach { tab ->
+                            tabs.forEachIndexed { index, tab ->
+                                val selectionFraction by remember(index, pageOffsetProvider) {
+                                    derivedStateOf {
+                                        if (pageOffsetProvider != null) {
+                                            (1f - abs(pageOffsetProvider() - index)).coerceIn(0f, 1f)
+                                        } else if (selectedRoute == tab.route) {
+                                            1f
+                                        } else {
+                                            0f
+                                        }
+                                    }
+                                }
                                 BottomBarTabItem(
                                     tab = tab,
                                     isSelected = selectedRoute == tab.route,
+                                    selectionFraction = selectionFraction,
+                                    drawOwnIndicator = !hasSlidingIndicator,
                                     metrics = metrics,
                                     uiFontBold = settings.uiFontBold,
                                     onClick = { onSelectTab(tab.route) },
@@ -235,32 +304,36 @@ private fun BottomBarTabItem(
     metrics: BottomBarMetrics,
     uiFontBold: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectionFraction: Float = if (isSelected) 1f else 0f,
+    drawOwnIndicator: Boolean = true
 ) {
     val containerColor = when {
+        !drawOwnIndicator -> Color.Transparent
         isSelected -> MaterialTheme.colorScheme.primaryContainer
         metrics.mode == BottomBarLayoutMode.SINGLE_ROW -> Color.Transparent
         else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
     }
-    val border = if (isSelected) {
+    val border = if (drawOwnIndicator && isSelected) {
         BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
     } else {
         null
     }
-    val contentColor = if (isSelected) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    val iconTint = if (isSelected) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val contentColor = lerp(
+        MaterialTheme.colorScheme.onSurfaceVariant,
+        MaterialTheme.colorScheme.onPrimaryContainer,
+        selectionFraction
+    )
+    val iconTint = lerp(
+        MaterialTheme.colorScheme.onSurfaceVariant,
+        MaterialTheme.colorScheme.primary,
+        selectionFraction
+    )
     val fontWeight = when {
-        isSelected || uiFontBold -> FontWeight.Bold
+        selectionFraction > 0.5f || uiFontBold -> FontWeight.Bold
         else -> FontWeight.Medium
     }
+    val iconScale = 1f + (0.06f * selectionFraction)
 
     val shape = RoundedCornerShape(14.dp)
 
@@ -290,7 +363,12 @@ private fun BottomBarTabItem(
                         imageVector = tab.icon,
                         contentDescription = null,
                         tint = iconTint,
-                        modifier = Modifier.size(metrics.iconSizeDp.dp)
+                        modifier = Modifier
+                            .size(metrics.iconSizeDp.dp)
+                            .graphicsLayer {
+                                scaleX = iconScale
+                                scaleY = iconScale
+                            }
                     )
                     Spacer(Modifier.width(6.dp))
                     AutoFitNavText(
@@ -316,7 +394,12 @@ private fun BottomBarTabItem(
                         imageVector = tab.icon,
                         contentDescription = null,
                         tint = iconTint,
-                        modifier = Modifier.size(metrics.iconSizeDp.dp)
+                        modifier = Modifier
+                            .size(metrics.iconSizeDp.dp)
+                            .graphicsLayer {
+                                scaleX = iconScale
+                                scaleY = iconScale
+                            }
                     )
                     Spacer(Modifier.height(3.dp))
                     AutoFitNavText(

@@ -154,7 +154,11 @@ fun MuslimHubApp(
                     tabs = navTabs,
                     selectedRoute = selectedRoute,
                     settings = settings,
-                    onSelectTab = switchToTab
+                    onSelectTab = switchToTab,
+                    pageOffsetProvider = {
+                        (pagerState.currentPage + pagerState.currentPageOffsetFraction)
+                            .coerceIn(0f, (navTabs.size - 1).toFloat())
+                    }
                 )
             }
         }
